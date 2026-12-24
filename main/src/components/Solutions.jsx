@@ -26,7 +26,7 @@ const solutions = [
     color: 'bg-primary-500',
     features: [
       'Automate monthly investing',
-      'Top-up SIP annually to beat inflation',
+      'Step up your SIP as your income grows',
       'Use debt/hybrid for short horizons'
     ]
   },
@@ -110,33 +110,33 @@ const solutions = [
     icon: Wallet,
     color: 'bg-indigo-500',
     features: [
-      'Lower Interest Rates',
+      'Typically lower rates than unsecured loans',
       'Quick & Hassle-Free Processing',
-      'No Impact on Investments'
+      'Units stay invested while pledged'
     ]
   },
   {
-    badge: 'Safe & Accessible',
+    badge: 'Quick Access',
     title: 'Emergency Fund',
-    description: 'Build a financial cushion for emergencies with liquid & arbitrage mutual funds that ensure quick access to your money.',
+    description: 'Build a cushion for emergencies with liquid & arbitrage mutual funds, which generally allow quick redemption.',
     icon: PiggyBank,
     color: 'bg-teal-500',
     features: [
-      'High Liquidity – withdraw anytime',
-      'Better returns than Savings Account',
-      'Low Risk & Safe investment'
+      'Redemption proceeds typically in 1–2 working days',
+      'Returns are market-linked, not guaranteed',
+      'Lower volatility, but not risk-free'
     ]
   },
   {
     badge: 'Diversified Growth',
     title: 'Diversified Asset Allocation',
-    description: 'Invest across equity, debt, and gold for balanced returns with lower risk.',
+    description: 'Spread investments across equity, debt and gold to balance risk across asset classes.',
     icon: PieChart,
     color: 'bg-cyan-500',
     features: [
       'Diversification across asset classes',
-      'Reduces overall portfolio volatility',
-      'Potential for stable, long-term growth'
+      'Can help reduce overall portfolio volatility',
+      'Aims for steadier long-term growth (not guaranteed)'
     ]
   },
   {

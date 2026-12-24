@@ -128,6 +128,21 @@ await test('Compliance section: ARN holder, brand, SIF risk warning', async () =
   assert(c.includes('Investments in Specialized Investment Fund involves relatively higher risk'), 'SEBI SIF warning')
 })
 
+await test('AMFI wording: no advisory terms or outcome claims (outside client testimonials)', async () => {
+  // AMFI Code of Conduct 5(g) (no adviser/consultant-type terms), 4(b)/(g)/(h)
+  // (no exaggerated, indicative or "safe"/assured-return claims).
+  for (const url of ['/', '/sif']) {
+    await go(url)
+    const body = await ev(`(() => { const c = document.body.cloneNode(true); c.querySelector('#testimonialsSec')?.remove(); return c.innerText })()`)
+    const hits = body.match(/\b(get advice|advisor|advisory|consultation|consultant|financial planning|wealth manager|inflation-beating|beat inflation|better returns than|safe investment|consistently grows|₹1Cr)\b/gi)
+    assert(!hits, `${url}: ${[...new Set(hits || [])].join(', ')}`)
+  }
+  await go('/')
+  assert(await ev(`[...document.querySelectorAll('header a, header button')].some(e => e.textContent.trim() === 'Get in Touch')`), 'header CTA "Get in Touch"')
+  const c = await ev(`document.getElementById('compliance').innerText`)
+  assert(c.includes('Regular Plan of a scheme') && c.includes('limited to the mutual fund products we distribute'), 'Regular Plan / limited-range disclosures')
+})
+
 await test('Calculators: SIF Calculator tab opens from sidebar', async () => {
   assert(await clickText('#sip button', 'SIF Calculator'), 'sidebar button not found')
   await waitFor(`document.getElementById('sip').innerText.includes('Meets the ₹10 lakh SIF minimum')`)

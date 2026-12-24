@@ -69,7 +69,7 @@ export default function Hero() {
             </h1>
 
             <p className="text-xl text-gray-600 max-w-[600px] leading-relaxed">
-              Build a resilient financial plan that shields your family from risks and consistently grows your wealth. We blend <b>protection</b> (Term & Health) with <b>creation</b> (Mutual Funds & NPS).
+              {t('Plan for your goals on two pillars: ')}<b>{t('protection')}</b>{t(' (Term & Health insurance) and ')}<b>{t('long-term investing')}</b>{t(' (Mutual Funds & NPS).')}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
@@ -78,7 +78,7 @@ export default function Hero() {
                 onClick={(e) => { e.preventDefault(); scrollToId('contact'); }}
                 className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-primary-500 text-white font-semibold text-base shadow-xl shadow-primary-500/20 hover:bg-primary-600 transition-colors cursor-pointer"
               >
-                {t('Start your plan')}
+                {t('Get started')}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </a>
               <a
@@ -92,8 +92,8 @@ export default function Hero() {
 
             <div className="flex items-center space-x-8 pt-4">
               <div className="flex flex-col">
-                <span className="text-2xl font-bold text-gray-900">₹10k → ₹1Cr*</span>
-                <span className="text-sm text-gray-500">{t('Long-term SIP potential')}</span>
+                <span className="text-2xl font-bold text-gray-900">AMFI</span>
+                <span className="text-sm text-gray-500">{t('Registered Mutual Fund Distributor')}</span>
               </div>
               <div className="w-px h-10 bg-gray-200" />
               <div className="flex flex-col">
@@ -101,7 +101,7 @@ export default function Hero() {
                 <span className="text-sm text-gray-500">{t('Protection + Creation')}</span>
               </div>
             </div>
-            <p className="text-xs text-gray-400">*Illustrative, not guaranteed. Market-linked & subject to risk.</p>
+            <p className="text-xs text-gray-400">{t('Mutual Fund investments are subject to market risks, read all scheme related documents carefully.')}</p>
           </motion.div>
 
           <motion.div

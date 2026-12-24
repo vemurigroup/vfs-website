@@ -135,7 +135,7 @@ export default function WhatsAppWidget() {
                       <option value="NPS">NPS</option>
                       <option value="Loan Against Securities">{t('Loan Against Securities')}</option>
                       <option value="Loan Against Mutual funds">{t('Loan Against Mutual funds')}</option>
-                      <option value="Loan Advisory">{t('Loan Advisory')}</option>
+                      <option value="Loan Assistance">{t('Loan Assistance')}</option>
                       <option value="EPF">EPF</option>
                       <option value="Services">{t('Services')}</option>
                       <option value="Others">{t('Others')}</option>

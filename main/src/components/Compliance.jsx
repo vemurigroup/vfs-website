@@ -35,6 +35,14 @@ export default function Compliance() {
               <span className="mr-2 text-primary-400">•</span>
               {t('No assured or guaranteed returns are offered on any scheme, and past performance is not indicative of future results.')}
             </li>
+            <li className="flex items-start">
+              <span className="mr-2 text-primary-400">•</span>
+              {t('Investments placed through us are in the Regular Plan of a scheme, which includes distributor commission in its expense ratio. Direct Plans of the same scheme, with a lower expense ratio, are available directly from the AMC.')}
+            </li>
+            <li className="flex items-start">
+              <span className="mr-2 text-primary-400">•</span>
+              {t('The information we provide is limited to the mutual fund products we distribute. You may also consider other products not offered by us before making an investment decision.')}
+            </li>
           </ul>
           <p className="text-sm text-gray-700 mb-6">
             <b>{t('Grievance escalation:')}</b> {t('Contact our Grievance Officer first → AMFI investor helpline → SEBI SCORES if unresolved.')}

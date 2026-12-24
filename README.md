@@ -68,7 +68,7 @@ The live site (`fin.vemurigroup.in`) is hosted on GoDaddy shared hosting (cPanel
 ```bash
 cd main
 npm install
-npm test           # lint + translations + build + browser E2E — must end "21/21 passed"
+npm test           # lint + translations + build + browser E2E — must end "22/22 passed"
 npm run preview    # optional: look at the tested build at http://localhost:4173/
 ```
 

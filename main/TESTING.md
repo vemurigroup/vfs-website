@@ -17,7 +17,7 @@ This runs, in order, and stops at the first failure:
 | 1. Lint | `npm run lint` | oxlint over the codebase — must report no warnings |
 | 2. Translations | `npm run test:i18n` | Every string passed to `t()` exists in all 5 languages, and no language's text contains another Indian script |
 | 3. Build | `npm run build` | Production bundle in `dist/` (includes `.htaccess`, `sitemap.xml`) |
-| 4. Browser E2E | `npm run test:e2e` | 21 scenarios in headless Chrome/Edge against `dist/` (below) |
+| 4. Browser E2E | `npm run test:e2e` | 22 scenarios in headless Chrome/Edge against `dist/` (below) |
 
 Requirements: Node 22+ (the E2E script uses Node's built-in `WebSocket`) and Chrome or Edge installed. The browser is found automatically; set `CHROME_PATH` to override. No Playwright/Puppeteer dependency — `scripts/e2e.mjs` drives the browser over the DevTools protocol.
 
@@ -51,6 +51,7 @@ Scenarios covered:
 | 2 | SIF card in Solutions and Services; SIF row in the Compare table |
 | 3 | Footer AMFI disclosure: name + tagline + ARN on one line, MFD statement, SEBI risk line; stale "A brand of…" line gone |
 | 4 | Compliance: ARN holder / brand block, SEBI SIF risk warning |
+| 4a | AMFI wording: no advisory terms ("Get Advice", "consultation", "financial planning"…) or outcome claims ("safe investment", "beat inflation", "₹1Cr"…) on home or `/sif` (testimonials excluded); header CTA is "Get in Touch"; Regular Plan and limited-range disclosures present |
 | 5 | Popular Calculators → "SIF Calculator" opens the calculator |
 | 6 | Solutions "More about SIF" navigates to `/sif` |
 | 7 | `/sif` deep link renders the full page (21 AMC rows, all sections, disclosure, document title) |

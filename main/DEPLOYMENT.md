@@ -44,7 +44,7 @@ To stop the server, press `Ctrl+C` in the terminal running it (or kill the proce
 
 ```bash
 npm install        # if not already installed
-npm test           # lint + translations + build + browser E2E — must end "21/21 passed"
+npm test           # lint + translations + build + browser E2E — must end "22/22 passed"
 ```
 
 `npm test` includes `npm run build`, so a passing run leaves a tested `dist/` folder ready to upload:
@@ -81,7 +81,7 @@ GoDaddy shared hosting plans serve static files from `public_html/`. There is no
 
 ### Option A: cPanel File Manager (no FTP client needed)
 
-1. Run `npm test` locally and confirm it ends with `21/21 passed`.
+1. Run `npm test` locally and confirm it ends with `22/22 passed`.
 2. Zip the **contents** of `dist/` (the files inside `dist/`, not the `dist` folder itself — and including the hidden `.htaccess`) into `site.zip`.
    > ⚠️ **Don't use Windows PowerShell 5.1's `Compress-Archive` or Explorer's "Send to → Compressed folder" for this.** PowerShell 5.1 writes paths with backslashes (`assets\index.js`); when cPanel's Linux server extracts the zip it creates files literally named `assets\index.js` instead of an `assets/` folder, and the site loads blank. Use 7-Zip, `tar -a -cf site.zip -C dist .` (Windows 10+ ships `tar`), or PowerShell 7's `Compress-Archive`. Check that `.htaccess` is in the zip — some tools skip dotfiles.
 3. Log in to GoDaddy → **My Products** → your hosting plan → **cPanel Admin**.

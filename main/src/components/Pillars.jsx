@@ -61,11 +61,11 @@ export default function Pillars() {
             <ul className="space-y-4">
               <li className="flex items-start">
                 <span className="w-2 h-2 mt-2 rounded-full bg-green-500 mr-3 flex-shrink-0" />
-                <span className="text-gray-700"><strong>{t('Equity Mutual Funds:')}</strong> {t('Long-term inflation-beating growth.')}</span>
+                <span className="text-gray-700"><strong>{t('Equity Mutual Funds:')}</strong> {t('Long-term growth potential; returns are market-linked.')}</span>
               </li>
               <li className="flex items-start">
                 <span className="w-2 h-2 mt-2 rounded-full bg-green-500 mr-3 flex-shrink-0" />
-                <span className="text-gray-700"><strong>{t('Debt Funds & Bonds:')}</strong> {t('Stability and consistent returns.')}</span>
+                <span className="text-gray-700"><strong>{t('Debt Funds & Bonds:')}</strong> {t('Relatively lower volatility; returns are not guaranteed.')}</span>
               </li>
               <li className="flex items-start">
                 <span className="w-2 h-2 mt-2 rounded-full bg-green-500 mr-3 flex-shrink-0" />

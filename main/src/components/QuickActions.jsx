@@ -18,7 +18,7 @@ export default function QuickActions() {
     {
       id: 'calendar',
       icon: Calendar,
-      label: 'Book Consultation',
+      label: 'Book a Call',
       color: 'bg-primary-600', // Primary Blue
       onClick: (e) => {
         e.preventDefault()

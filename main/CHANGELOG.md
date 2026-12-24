@@ -2,6 +2,22 @@
 
 All notable changes to the Vemuri Financial Services website will be documented in this file.
 
+## [1.4.1] - 2026-12-25
+
+AMFI wording review against the AMFI Master Circular for MFDs (Jan 2026), Code of Conduct ch. 7.
+
+### Changed
+- **No advisory terms (5(g))**: header CTA "Get Advice" → "Get in Touch"; "Book Consultation" → "Book a Call"; "in-person consultation" → "in-person meeting"; WhatsApp option "Loan Advisory" → "Loan Assistance"; Partner Hub client templates "Financial Planning" → "Goal-based Investing" / "Investment Journey".
+- **No outcome or safety claims (4(b), 4(g), 4(h))**: Hero — removed "₹10k → ₹1Cr" and "consistently grows your wealth", replaced with neutral copy, an "AMFI · Registered Mutual Fund Distributor" stat and the SEBI risk line; Pillars — "inflation-beating growth" and debt funds' "consistent returns" reworded; Solutions — liquid funds no longer called "Low Risk & Safe" or "Better returns than Savings Account", "beat inflation" and asset-allocation claims softened; "Start your plan" → "Get started".
+- Hero paragraph and footnote were hardcoded English; now translated.
+
+### Added
+- Compliance: Regular Plan disclosure (4(f)) and "information limited to the products we distribute" disclosure (4(d)).
+- E2E test: fails if advisory terms or outcome claims appear on the home page or `/sif` (client testimonials excluded).
+
+### Removed
+- 19 retired phrases from all five translation dictionaries.
+
 ## [1.4.0] - 2026-12-24
 
 ### Added

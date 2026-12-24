@@ -215,7 +215,7 @@ export default function Header({ currentView, onViewChange }) {
                 onClick={(e) => handleNavClick(e, '#contact')}
                 className={`hidden lg:inline-flex items-center justify-center px-4 lg:px-6 py-2.5 text-sm font-semibold text-white bg-primary-500 hover:bg-primary-600 rounded-full transition-colors shadow-lg shadow-primary-500/30 ${currentView === 'partner' ? 'hidden' : ''}`}
               >
-                {t('Get Advice')}
+                {t('Get in Touch')}
               </a>
               
               <button 
@@ -336,7 +336,7 @@ export default function Header({ currentView, onViewChange }) {
                 className="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-primary-500 hover:bg-primary-600 rounded-full mt-3"
                 onClick={(e) => handleNavClick(e, '#contact')}
               >
-                {t('Get Advice')}
+                {t('Get in Touch')}
               </a>
             )}
           </div>

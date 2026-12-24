@@ -208,7 +208,7 @@ export default function Contact() {
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-2">ITI Colony, Bengaluru</h3>
               <p className="text-gray-600 mb-6 leading-relaxed">
-                {t('Drop by for an in-person consultation, or find us on Google Maps for directions.')}
+                {t('Drop by for an in-person meeting, or find us on Google Maps for directions.')}
               </p>
               <a
                 href="https://www.google.com/search?q=Vemuri+Financial+Services#lrd=0x3bae11887838ceed:0x41caa87cdeb641c,1,,,,"
