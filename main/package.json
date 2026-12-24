@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:i18n": "node scripts/i18n-check.mjs",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test": "npm run lint && npm run test:i18n && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "framer-motion": "^13.1.0",

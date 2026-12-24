@@ -54,7 +54,8 @@ Open the URL Vite prints — normally **http://localhost:5173/**. Edits under `s
 | `npm run dev` | Local dev server with hot reload |
 | `npm run build` | Production build → `dist/` |
 | `npm run preview` | Serve the built `dist/` locally, to sanity-check before deploying |
-| `npm run lint` | Run oxlint over `src/` |
+| `npm run lint` | Run oxlint over the codebase |
+| `npm test` | Lint, translation coverage, build and headless-browser E2E — run before every deploy ([`main/TESTING.md`](main/TESTING.md)) |
 
 Full local-dev detail (including the XAMPP/`htdocs` note) is in [`main/DEPLOYMENT.md`](main/DEPLOYMENT.md#1-local-development).
 
@@ -67,14 +68,16 @@ The live site (`fin.vemurigroup.in`) is hosted on GoDaddy shared hosting (cPanel
 ```bash
 cd main
 npm install
-npm run build      # produces dist/index.html + dist/assets/*
-npm run preview    # sanity-check at http://localhost:4173/ before uploading
+npm test           # lint + translations + build + browser E2E — must end "21/21 passed"
+npm run preview    # optional: look at the tested build at http://localhost:4173/
 ```
 
-Then upload the **contents** of `dist/` (not the `dist` folder itself) to `public_html/vfs-website/` on the GoDaddy account, either via:
+`npm test` builds `dist/` as part of its run. Then upload the **contents** of `dist/` (not the `dist` folder itself) to `public_html/vfs-website/` on the GoDaddy account, either via:
 
-- **cPanel File Manager** — zip `dist/`'s contents, upload, extract, delete the zip.
+- **cPanel File Manager** — zip `dist/`'s contents, upload, extract, delete the zip. Don't zip with Windows PowerShell 5.1's `Compress-Archive` or Explorer: they write backslash paths that break on GoDaddy's Linux server. Use 7-Zip or `tar -a -cf site.zip -C dist .`.
 - **FTP/SFTP** (FileZilla or similar) — drag `dist/`'s contents straight into `public_html/vfs-website/`, replacing the old `index.html` and `assets/` files.
+
+Either way, `dist/.htaccess` (a hidden file) **must** be uploaded: it makes `/sif` work on refresh and forces HTTPS.
 
 Vite hashes every filename per build (`index-<hash>.js`), so replacing **all** files each deploy is enough — no separate cache purge needed.
 

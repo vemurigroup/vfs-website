@@ -17,6 +17,7 @@ export default function Header({ currentView, onViewChange }) {
     { name: 'Calculators', href: '#sip' },
   ]
   const homeMoreLinks = [
+    { name: 'SIF', href: '/sif' },
     { name: 'Testimonials', href: '#testimonialsSec' },
     { name: 'FAQs', href: '#faq' },
     { name: 'KYC Services', href: '#kyc' },
@@ -50,6 +51,12 @@ export default function Header({ currentView, onViewChange }) {
 
   const handleNavClick = (e, href) => {
     setIsOpen(false)
+    if (href === '/sif') {
+      e.preventDefault()
+      onViewChange('sif')
+      window.scrollTo(0, 0)
+      return
+    }
     if (href === '#') {
       e.preventDefault()
       if (currentView !== 'home') {

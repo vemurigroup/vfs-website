@@ -5,6 +5,7 @@ import Swp from '../components/Swp'
 import Fd from '../components/Fd'
 import Inflation from '../components/Inflation'
 import SipSwpPlanner from '../components/SipSwpPlanner'
+import SifCalculator from '../components/SifCalculator'
 import { Calculator, ChevronRight, Star } from 'lucide-react'
 import { scrollToId } from '../utils/scroll'
 import { useLanguage } from '../i18n/useLanguage'
@@ -13,6 +14,7 @@ const popularCalculators = [
   { id: 'sip-waiting-swp', name: 'SIP → Waiting → SWP Planner', desc: 'Model accumulation, a waiting period, then withdrawals — see if your corpus survives inflation.', featured: true },
   { id: 'sip', name: 'SIP Calculator', desc: 'Plan monthly investments and estimate wealth growth over time.' },
   { id: 'lumpsum', name: 'Lumpsum Calculator', desc: 'Estimate returns on a one-time investment at a given rate.' },
+  { id: 'sif', name: 'SIF Calculator', desc: 'Split across SIF strategies, check the ₹10 lakh minimum and estimate value after costs.' },
   { id: 'swp', name: 'SWP Calculator', desc: 'Plan systematic withdrawals from your mutual fund corpus.' },
   { id: 'fd', name: 'FD Calculator', desc: 'Calculate maturity amount on fixed deposits at your bank rate.' },
   { id: 'inflation', name: 'Inflation Calculator', desc: 'See how inflation erodes your money\'s purchasing power.' }
@@ -30,7 +32,7 @@ export default function Calculators() {
   const [activeTab, setActiveTab] = useState('sip-waiting-swp')
 
   const handleCalcClick = (id) => {
-    if (['sip-waiting-swp', 'sip', 'lumpsum', 'swp', 'fd', 'inflation'].includes(id)) {
+    if (['sip-waiting-swp', 'sip', 'lumpsum', 'sif', 'swp', 'fd', 'inflation'].includes(id)) {
       setActiveTab(id)
       // Scroll up to the calculator area, especially important for mobile
       // where the sidebar is below the calculator
@@ -67,6 +69,7 @@ export default function Calculators() {
           >
             {activeTab === 'sip-waiting-swp' && <SipSwpPlanner />}
             {(activeTab === 'sip' || activeTab === 'lumpsum') && <Sip mode={activeTab} />}
+            {activeTab === 'sif' && <SifCalculator />}
             {activeTab === 'swp' && <Swp />}
             {activeTab === 'fd' && <Fd />}
             {activeTab === 'inflation' && <Inflation />}

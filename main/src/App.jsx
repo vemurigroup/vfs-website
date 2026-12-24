@@ -20,6 +20,16 @@ import { scrollToId } from './utils/scroll'
 const PartnerHub = lazy(() => import('./components/PartnerHub'))
 const VfsOfficeBenefits = lazy(() => import('./components/VfsOfficeBenefits'))
 const GstHelper = lazy(() => import('./components/GstHelper'))
+const SifPage = lazy(() => import('./components/SifPage'))
+
+// SIF is the one view with a real path (/sif) rather than ?view=, so it
+// can be shared as fin.vemurigroup.in/sif. Needs the SPA fallback in
+// public/.htaccess (GoDaddy) so a refresh on /sif doesn't 404.
+const SIF_PATH = /^\/sif\/?$/i
+const viewFromLocation = () => {
+  if (SIF_PATH.test(window.location.pathname)) return 'sif'
+  return new URLSearchParams(window.location.search).get('view') || 'home'
+}
 
 const ViewLoading = () => (
   <div className="min-h-[60vh] flex items-center justify-center">
@@ -28,28 +38,29 @@ const ViewLoading = () => (
 )
 
 function App() {
-  const [currentView, setCurrentView] = useState(() => {
-    const params = new URLSearchParams(window.location.search)
-    return params.get('view') || 'home'
-  })
+  const [currentView, setCurrentView] = useState(viewFromLocation)
 
   React.useEffect(() => {
-    const handlePopState = () => {
-      const params = new URLSearchParams(window.location.search)
-      setCurrentView(params.get('view') || 'home')
-    }
+    const handlePopState = () => setCurrentView(viewFromLocation())
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
   }, [])
 
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search)
-    if (currentView === 'home') {
-      if (params.has('view')) {
+    const onSifPath = SIF_PATH.test(window.location.pathname)
+    if (currentView === 'sif') {
+      if (!onSifPath) window.history.pushState({}, '', '/sif')
+    } else if (currentView === 'home') {
+      if (onSifPath) {
+        window.history.pushState({}, '', '/')
+      } else if (params.has('view')) {
         window.history.pushState({}, '', window.location.pathname)
       }
     } else {
-      if (params.get('view') !== currentView) {
+      if (onSifPath) {
+        window.history.pushState({}, '', `/?view=${currentView}`)
+      } else if (params.get('view') !== currentView) {
         window.history.pushState({}, '', `?view=${currentView}`)
       }
     }
@@ -91,6 +102,11 @@ function App() {
           <Suspense fallback={<ViewLoading />}>
             {currentView === 'partner' ? (
               <PartnerHub onNavigateHome={() => {
+                setCurrentView('home')
+                window.scrollTo(0, 0)
+              }} />
+            ) : currentView === 'sif' ? (
+              <SifPage onNavigateHome={() => {
                 setCurrentView('home')
                 window.scrollTo(0, 0)
               }} />

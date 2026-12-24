@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Calendar } from 'lucide-react'
+import { useLanguage } from '../i18n/useLanguage'
 
 export default function QuickActions() {
+  const { t } = useLanguage()
   const [hoveredButton, setHoveredButton] = useState(null)
 
   const buttons = [
@@ -68,7 +70,7 @@ export default function QuickActions() {
                     transition={{ duration: 0.2 }}
                     className="whitespace-nowrap font-bold text-sm tracking-wide pr-2"
                   >
-                    {btn.label}
+                    {t(btn.label)}
                   </motion.span>
                 )}
               </AnimatePresence>

@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { ShieldCheck, HeartPulse, TrendingUp, Landmark, PieChart } from 'lucide-react'
+import { ShieldCheck, HeartPulse, TrendingUp, Landmark, PieChart, Layers } from 'lucide-react'
 import { useLanguage } from '../i18n/useLanguage'
 
 const comparisonData = [
@@ -30,6 +30,15 @@ const comparisonData = [
     horizon: '5–15+ years',
     liquidity: 'High (T+2)',
     color: 'text-primary-500'
+  },
+  {
+    product: 'SIF (Specialized Investment Fund)',
+    icon: Layers,
+    purpose: 'Differentiated strategies',
+    bestFor: '₹10 lakh+ investors',
+    horizon: 'Medium to long term',
+    liquidity: 'Per strategy (notice periods)',
+    color: 'text-sky-500'
   },
   {
     product: 'NPS',
@@ -79,11 +88,11 @@ export default function Compare() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-gray-50 border-b border-gray-100">
-                  <th className="py-5 px-6 font-semibold text-gray-900 whitespace-nowrap">Product</th>
-                  <th className="py-5 px-6 font-semibold text-gray-900 whitespace-nowrap">Primary Purpose</th>
-                  <th className="py-5 px-6 font-semibold text-gray-900 whitespace-nowrap">Best For</th>
-                  <th className="py-5 px-6 font-semibold text-gray-900 whitespace-nowrap">Time Horizon</th>
-                  <th className="py-5 px-6 font-semibold text-gray-900 whitespace-nowrap">Liquidity</th>
+                  <th className="py-5 px-6 font-semibold text-gray-900 whitespace-nowrap">{t('Product')}</th>
+                  <th className="py-5 px-6 font-semibold text-gray-900 whitespace-nowrap">{t('Primary Purpose')}</th>
+                  <th className="py-5 px-6 font-semibold text-gray-900 whitespace-nowrap">{t('Best For')}</th>
+                  <th className="py-5 px-6 font-semibold text-gray-900 whitespace-nowrap">{t('Time Horizon')}</th>
+                  <th className="py-5 px-6 font-semibold text-gray-900 whitespace-nowrap">{t('Liquidity')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -92,17 +101,17 @@ export default function Compare() {
                     <td className="py-5 px-6">
                       <div className="flex items-center space-x-3">
                         <row.icon className={`w-5 h-5 ${row.color}`} />
-                        <span className="font-semibold text-gray-900">{row.product}</span>
+                        <span className="font-semibold text-gray-900">{t(row.product)}</span>
                       </div>
                     </td>
-                    <td className="py-5 px-6 text-gray-600">{row.purpose}</td>
-                    <td className="py-5 px-6 text-gray-600">{row.bestFor}</td>
+                    <td className="py-5 px-6 text-gray-600">{t(row.purpose)}</td>
+                    <td className="py-5 px-6 text-gray-600">{t(row.bestFor)}</td>
                     <td className="py-5 px-6 text-gray-600">
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
-                        {row.horizon}
+                        {t(row.horizon)}
                       </span>
                     </td>
-                    <td className="py-5 px-6 text-gray-600">{row.liquidity}</td>
+                    <td className="py-5 px-6 text-gray-600">{t(row.liquidity)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -110,7 +119,7 @@ export default function Compare() {
           </div>
           <div className="bg-gray-50 px-6 py-4 border-t border-gray-100">
             <p className="text-xs text-gray-500 flex items-center">
-              <span className="text-primary-500 font-bold mr-1">Note:</span> Returns are market-linked or policy-specific; read scheme documents & policy wordings carefully.
+              <span className="text-primary-500 font-bold mr-1">{t('Note:')}</span> {t('Returns are market-linked or policy-specific; read scheme documents & policy wordings carefully.')}
             </p>
           </div>
         </motion.div>

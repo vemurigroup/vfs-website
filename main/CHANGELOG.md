@@ -2,6 +2,28 @@
 
 All notable changes to the Vemuri Financial Services website will be documented in this file.
 
+## [1.4.0] - 2026-12-24
+
+### Added
+- **SIF (Specialized Investment Funds) page** at `/sif` (`SifPage.jsx`, lazy-loaded): what a SIF is, strategy categories, a directory of 21 AMC SIF offerings, eligibility (₹10 lakh per PAN across strategies of the same SIF), risks, third-party/AMFI performance tools, contact CTA, distributor disclosure and the SEBI-mandated SIF risk warning. First view with a real path rather than `?view=` — `?view=sif` also works.
+- **SIF Calculator** (`SifCalculator.jsx`): split an amount across equity / hybrid / debt strategies, per-strategy return, horizon and TER; checks the ₹10 lakh minimum and shows the shortfall; donut + per-strategy breakdown. Used on the SIF page and in the home page's Popular Calculators list.
+- **SIF entry points**: cards in Solutions and Services ("More about SIF" → `/sif`), a row in the Quick Comparison table, "SIF" in the header's More menu, and a footer link.
+- **Partner Hub**: Varicash card under Loans; Star NPS card under NPS.
+- **Automated tests**: `npm test` (lint → translation coverage → build → headless-browser E2E). See `TESTING.md`.
+- **`public/.htaccess`** (shipped in `dist/`): SPA fallback so `/sif` survives a refresh, plus force-HTTPS. **`vercel.json`**: the same rewrite for the Vercel staging site.
+- `/sif` added to `sitemap.xml`.
+
+### Changed
+- **AMFI distributor disclosure** (AMFI Master Circular for MFDs, Jan 2026, paras 1.3.5 / 1.3.6): footer now shows name + tagline + ARN together — "Sita Rama Ranganadha Ramanujadasu Vemuri — AMFI-registered Mutual Fund Distributor | ARN-302882" — states that Vemuri Financial Services is the brand under which the ARN holder acts as an MFD, and uses SEBI's standard risk line. Shared via `ArnDisclosure.jsx` / `arnConfig.js` (Compliance section, SIF page, footer). The tagline stays in English in every language; the ARN never wraps.
+- **SIF distributor tagline switch**: `SIF_DISTRIBUTOR` in `arnConfig.js` (default `false`) switches the tagline to "AMFI Registered Mutual Fund Distributor & SIF Distributor" (para 3.6) — turn on only after AMFI SIF registration (NISM Series-XIII).
+- **Compliance**: card renamed "Mutual Fund & SIF Distribution"; SIF risk warning and SEBI SIF framework link added; commission disclosure covers SIFs.
+- **Partner Hub AMCs** rebuilt from AMFI's member list (52 → 59 cards, alphabetical, AMFI names and official websites). Added Abakkus, Angel One, Capitalmind, Carnelian, Choice, IL&FS (IDF), Marcellus, NEO, Old Bridge, Taurus, The Wealth Company, Unifi. Removed IDBI MF (merged into LIC MF), IDFC FIRST MF (now Bandhan) and duplicate PPFAS / Sundaram / WhiteOak cards. Renamed JIO → Jio BlackRock, Zerodha → Zerodha CASE, Kotak → Kotak Mahindra; fixed outdated URLs. Existing partner logins kept as a second "Partner Login" button.
+- **i18n**: every string the app renders is now translated in all 5 languages (hi/te/ta/kn/ml, 772 entries each), including the SIF page, calculator, Compare table, Compliance, Hero card, Contact disclaimers and the WhatsApp/consultation widgets. Previously hardcoded English in `Compare.jsx`, `Hero.jsx`, `Contact.jsx`, `WhatsAppWidget.jsx`, `QuickActions.jsx`, `ScrollToTop.jsx` now goes through `t()`. WhatsApp form option labels translate; their values (sent in the message) stay English.
+
+### Fixed
+- Telugu dictionary spelled "Vemuri" as "వేముri" (half Latin) in 12 entries; three Tamil entries had a Telugu character inside "Financial".
+- Hindi "AMFI-registered Mutual Fund Distributor" ends in "है" (it completes a sentence), which read wrongly as a standalone label — standalone uses now use the label key.
+
 ## [1.3.0] - 2026-08-25
 
 ### Added

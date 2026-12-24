@@ -16,7 +16,9 @@ import {
   ExternalLink,
   Phone,
   BarChart3,
-  Vault
+  Vault,
+  Layers,
+  ArrowRight
 } from 'lucide-react'
 import { useLanguage } from '../i18n/useLanguage'
 
@@ -29,6 +31,17 @@ const services = [
     color: 'bg-blue-500',
     links: [
       { text: 'VFS Web Login', url: 'https://vfs.vemurigroup.in/', type: 'web' }
+    ]
+  },
+  {
+    badge: 'New · Specialized',
+    title: 'Specialized Investment Funds (SIF)',
+    description: 'SEBI-regulated strategies between mutual funds and PMS — long-short equity, specialised debt & hybrid. ₹10 lakh minimum per PAN.',
+    icon: Layers,
+    color: 'bg-sky-500',
+    links: [
+      { text: 'More about SIF', url: '/sif', type: 'internal' },
+      { text: 'Connect', url: 'tel:+919886291668', type: 'phone' }
     ]
   },
   {
@@ -224,6 +237,8 @@ export default function Services() {
                     >
                       {link.type === 'phone' ? (
                         <Phone className="w-3.5 h-3.5 mr-1.5 text-primary-500" />
+                      ) : link.type === 'internal' ? (
+                        <ArrowRight className="w-3.5 h-3.5 mr-1.5 text-primary-500" />
                       ) : (
                         <ExternalLink className="w-3.5 h-3.5 mr-1.5 text-primary-500" />
                       )}

@@ -1,0 +1,18 @@
+# Ships with every build (Vite copies public/ into dist/). Uploading dist/
+# replaces any .htaccess already on the server, so both rules live here.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Force HTTPS (GoDaddy's free SSL). X-Forwarded-Proto guard avoids a
+  # redirect loop behind a proxy/CDN that terminates TLS.
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # SPA fallback: /sif is a client-side route (see SIF_PATH in src/App.jsx),
+  # so any path that isn't a real file or folder is served index.html.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

@@ -1,54 +1,106 @@
 # Testing Strategy & Scenarios
 
-This document outlines the testing approach for the Vemuri Financial Services React application. Due to the static nature of this SPA, testing primarily focuses on UI/UX, routing behavior, and responsive design.
+This document outlines how the Vemuri Financial Services React application is tested. The site is a static SPA, so testing focuses on rendering, routing, compliance content, translations and responsive layout — run against the **production build**, not the dev server.
 
-## 1. Manual End-to-End (E2E) Test Cases
+## 1. Before every deploy: `npm test`
+
+From `main/`:
+
+```bash
+npm test
+```
+
+This runs, in order, and stops at the first failure:
+
+| Step | Command | What it checks |
+|---|---|---|
+| 1. Lint | `npm run lint` | oxlint over the codebase — must report no warnings |
+| 2. Translations | `npm run test:i18n` | Every string passed to `t()` exists in all 5 languages, and no language's text contains another Indian script |
+| 3. Build | `npm run build` | Production bundle in `dist/` (includes `.htaccess`, `sitemap.xml`) |
+| 4. Browser E2E | `npm run test:e2e` | 21 scenarios in headless Chrome/Edge against `dist/` (below) |
+
+Requirements: Node 22+ (the E2E script uses Node's built-in `WebSocket`) and Chrome or Edge installed. The browser is found automatically; set `CHROME_PATH` to override. No Playwright/Puppeteer dependency — `scripts/e2e.mjs` drives the browser over the DevTools protocol.
+
+The chunk-size warning from `vite build` (the GST Helper and main bundles are over 500 kB) is known and not a failure.
+
+### 1.1 Translation check (`scripts/i18n-check.mjs`)
+
+Collects every translatable string — literal `t('...')` calls, data arrays rendered via `t(item.title)`, JSX props such as `<SectionHead title="..." />`, and Partner Hub section headings from `partnerData.json` — and compares them to each dictionary in `src/i18n/translations.js`. Brand/platform names and strings that only appear in commented-out code are on a small `SKIP` list in the script. Exits 1 on any missing string or mixed-script entry, and lists the affected files.
+
+`node scripts/i18n-check.mjs --dump` writes the missing strings to `missing.json` (or `$OUT`) — useful when adding a batch of new copy.
+
+### 1.2 Browser E2E (`scripts/e2e.mjs`)
+
+`npm run test:e2e` starts its own `vite preview` on port 4174, runs the suite, and shuts it down. To test an already-running server instead:
+
+```bash
+node scripts/e2e.mjs http://localhost:4173
+```
+
+To test the real Apache behaviour of the shipped `.htaccess` (as on GoDaddy), serve `dist/` from Apache and run with `FORWARDED_HTTPS=1` so the force-HTTPS rule doesn't redirect the test browser away:
+
+```bash
+FORWARDED_HTTPS=1 node scripts/e2e.mjs http://127.0.0.1:8091
+```
+
+Scenarios covered:
+
+| # | Scenario |
+|---|---|
+| 1 | Home renders every section (`#solutions`, `#services`, `#compare`, `#sip`, `#faq`, `#kyc`, `#compliance`, `#contact`) |
+| 2 | SIF card in Solutions and Services; SIF row in the Compare table |
+| 3 | Footer AMFI disclosure: name + tagline + ARN on one line, MFD statement, SEBI risk line; stale "A brand of…" line gone |
+| 4 | Compliance: ARN holder / brand block, SEBI SIF risk warning |
+| 5 | Popular Calculators → "SIF Calculator" opens the calculator |
+| 6 | Solutions "More about SIF" navigates to `/sif` |
+| 7 | `/sif` deep link renders the full page (21 AMC rows, all sections, disclosure, document title) |
+| 8 | SIF calculator: default total matches the formula; ₹10 lakh check; shortfall message; changing the horizon recomputes |
+| 9 | SIF page jump links; Home button returns to `/` |
+| 10 | Browser Back from home returns to `/sif` |
+| 11 | Footer "Specialized Investment Funds (SIF)" opens the SIF view |
+| 12 | Partner Hub: Varicash, Star NPS, 59 AMFI AMCs present; IDBI / IDFC FIRST / JIO gone |
+| 13 | Partner Hub "Main Website" returns home |
+| 14 | Every `target="_blank"` link on home, `/sif` and Partner Hub has `rel="noopener"` |
+| 15 | WhatsApp widget: form opens and builds the `api.whatsapp.com` URL with the entered details |
+| 16–20 | For each of hi / te / ta / kn / ml: SIF page and Compare table are translated, no English leaks, regulatory tagline stays verbatim English |
+| 21 | Mobile 375 px: hamburger opens, a link closes it; no horizontal overflow on home or `/sif` |
+
+Every scenario also fails if the page throws a JavaScript exception or logs a console error.
+
+## 2. Manual checks (after deploying)
 
 ### Test Case 1: Navigation and Scrolling
-- **Objective**: Ensure that anchor links correctly scroll to the respective section without being obscured by the fixed header.
-- **Pre-condition**: App is running (`npm run dev`).
-- **Steps**:
-  1. Click on "Solutions" in the desktop navigation bar.
-  2. Click on "Services" in the desktop navigation bar.
-- **Expected Result**: The page smoothly scrolls to the target section. The top of the section title is clearly visible and is *not* hidden underneath the translucent header (verified header offset `y - 160`).
+- **Steps**: Click "Solutions", then "Services" in the desktop navigation bar.
+- **Expected**: Smooth scroll to each section; the section title is not hidden under the translucent header (header offset `y - 160`).
 
 ### Test Case 2: View Switching (SPA Routing)
-- **Objective**: Ensure the `onViewChange` state correctly replaces the main DOM content without a browser reload.
-- **Steps**:
-  1. Scroll to the footer and click on "Partner Hub".
-  2. Verify the URL does not reload.
-  3. Verify the Hero, Pillars, and Contact sections are removed from the DOM.
-  4. Verify the Partner Hub specific content renders.
-  5. Click the "Main Website" or "Back to Main Website" button in the header.
-- **Expected Result**: The application seamlessly returns to the home view and scrolls to the top of the page.
+- **Steps**: Footer → "Partner Hub"; confirm no full reload and that Hero/Pillars/Contact are replaced by Partner Hub content; click "Main Website".
+- **Expected**: Returns to the home view at the top of the page.
 
 ### Test Case 3: Mobile Menu Toggle
-- **Objective**: Verify mobile navigation accessibility.
-- **Steps**:
-  1. Shrink the browser window width to `< 768px` (or open DevTools Device Toolbar).
-  2. Click the Hamburger (`Menu`) icon in the top right.
-  3. Verify the dropdown menu appears and covers the screen correctly.
-  4. Click a link (e.g., "Compare").
-- **Expected Result**: The menu should automatically close (`setIsOpen(false)`), and the page should scroll to the "Compare" section.
+- **Steps**: Width `< 1024px` (or a phone); tap the hamburger; tap "Compare".
+- **Expected**: The menu closes and the page scrolls to Compare.
 
 ### Test Case 4: WhatsApp Integration
-- **Objective**: Verify the floating WhatsApp button links to the correct API endpoint.
-- **Steps**:
-  1. Locate the green floating WhatsApp button in the bottom right corner.
-  2. Hover over the button (verify it scales up slightly).
-  3. Click the button.
-- **Expected Result**: A new tab opens pointing to `api.whatsapp.com` with the phone number `919886291668` and pre-filled text "Hello Vemuri Financial Services!".
+- **Steps**: Tap the green floating WhatsApp button, fill the form, tap "Continue to WhatsApp".
+- **Expected**: A new tab opens `api.whatsapp.com` for `919886291668`, message starting "Hello Vemuri Financial Services!".
 
 ### Test Case 5: External Portal Links
-- **Objective**: Ensure client portals open safely without exposing the app to `window.opener` vulnerabilities.
-- **Steps**:
-  1. Click "VFS Office" in the header.
-  2. Click "Client Login" in the header.
-- **Expected Result**: Links should open in a new tab (`target="_blank"`) and utilize `rel="noopener noreferrer"`.
+- **Steps**: Header → Login → "Client Login" and "Portal Login".
+- **Expected**: Open in a new tab with `rel="noopener noreferrer"`.
 
-## 2. Automated Testing (Future Scope)
+### Test Case 6: SIF page on the live server
+- **Steps**: Open `https://fin.vemurigroup.in/sif` directly, then press refresh.
+- **Expected**: The SIF page loads both times (a 404 on refresh means `.htaccess` didn't upload — it's a hidden file).
 
-To automate the above scenarios in the future, the following tools are recommended:
+### Test Case 7: Compliance disclosure
+- **Steps**: Scroll to the footer on a phone and on desktop.
+- **Expected**: "Sita Rama Ranganadha Ramanujadasu Vemuri — AMFI-registered Mutual Fund Distributor | ARN-302882" is legible; "ARN-302882" never splits across lines.
 
-- **Unit Testing**: Use **Vitest** + **React Testing Library** to test component rendering (e.g., ensuring `Header` renders the correct links based on the `currentView` prop).
-- **E2E Testing**: Use **Cypress** or **Playwright** to simulate the user journey, specifically asserting that the `window.scrollY` position matches expectations after clicking navigation links.
+### Test Case 8: Language switch
+- **Steps**: Pick each language in the header; visit the home page and `/sif`.
+- **Expected**: Content translates; the AMFI tagline and ARN stay in English.
+
+## 3. Mobile review
+
+Beyond the automated 375 px check, new or changed screens were reviewed visually at 390 px (iPhone) and 360 px (small Android) — SIF cards, Compare table, SIF calculator, Compliance, footer, SIF page, Partner Hub and the WhatsApp form. The Compare and AMC tables scroll sideways inside their cards by design.

@@ -2,19 +2,21 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import { ExternalLink, ShieldCheck, Scale, Landmark, PiggyBank } from 'lucide-react'
 import { useLanguage } from '../i18n/useLanguage'
+import ArnDisclosure from './ArnDisclosure'
 
 export default function Compliance() {
   const { t } = useLanguage()
   const disclosures = [
     {
       id: "amfi",
-      title: "Mutual Fund Distribution",
-      badge: "Mutual Funds — AMFI / SEBI",
+      title: "Mutual Fund & SIF Distribution",
+      badge: "Mutual Funds & SIF — AMFI / SEBI",
       icon: <PiggyBank className="w-6 h-6 text-primary-500" />,
       content: (
         <>
+          <ArnDisclosure className="text-sm text-gray-600 mb-4 leading-relaxed" />
           <p className="text-gray-600 mb-4 leading-relaxed">
-            {t('Vemuri Financial Services is an ')}<b>{t('AMFI-registered Mutual Fund Distributor')}</b>{t(' (ARN-302882). We facilitate distribution only and do not provide investment advice or portfolio management services unless separately registered to do so.')}
+            {t('We facilitate distribution only and do not provide investment advice or portfolio management services unless separately registered to do so.')}
           </p>
           <ul className="space-y-2 text-sm text-gray-500 mb-6">
             <li className="flex items-start">
@@ -23,7 +25,11 @@ export default function Compliance() {
             </li>
             <li className="flex items-start">
               <span className="mr-2 text-primary-400">•</span>
-              {t('In accordance with AMFI guidelines, we disclose that we earn incidental/trail commission from Asset Management Companies for distributing their mutual funds.')}
+              {t('Investments in Specialized Investment Fund involves relatively higher risk including potential loss of capital, liquidity risk and market volatility. Please read all investment strategy related documents carefully before making the investment decision.')}
+            </li>
+            <li className="flex items-start">
+              <span className="mr-2 text-primary-400">•</span>
+              {t('In accordance with AMFI guidelines, we disclose that we earn incidental/trail commission from Asset Management Companies for distributing their mutual funds and Specialized Investment Funds (SIFs).')}
             </li>
             <li className="flex items-start">
               <span className="mr-2 text-primary-400">•</span>
@@ -37,6 +43,7 @@ export default function Compliance() {
       ),
       links: [
         { label: "AMFI", url: "https://www.amfiindia.com/" },
+        { label: "SEBI SIF Framework", url: "https://www.sebi.gov.in/legal/circulars/feb-2025/regulatory-framework-for-specialized-investment-funds-sif-_92299.html" },
         { label: "SEBI SCORES", url: "https://scores.sebi.gov.in/" }
       ]
     },

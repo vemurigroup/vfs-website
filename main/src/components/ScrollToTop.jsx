@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import { ArrowUp } from 'lucide-react'
+import { useLanguage } from '../i18n/useLanguage'
 
 export default function ScrollToTop() {
+  const { t } = useLanguage()
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export default function ScrollToTop() {
         <button
           onClick={scrollToTop}
           className="flex items-center justify-center w-12 h-12 bg-primary-600 text-white rounded-full shadow-lg hover:bg-primary-700 hover:scale-110 hover:shadow-xl transition-all duration-300 focus:outline-none"
-          aria-label="Scroll to top"
+          aria-label={t('Scroll to top')}
         >
           <ArrowUp className="w-6 h-6" />
         </button>

@@ -94,6 +94,21 @@
           }
         ],
         "template": ""
+      },
+      {
+        "title": "Varicash",
+        "meta": [
+          "RM Name: Relationship Manager",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Partner Dashboard",
+            "url": "https://app.partners.varicash.com/dashboard"
+          }
+        ],
+        "template": ""
       }
     ]
   },
@@ -309,7 +324,7 @@
             "label": "mPower",
             "url": "https://mpower.axismaxlife.com/"
           },
-		  {
+          {
             "label": "IRDAI PAN Lookup",
             "url": "https://agencyportal.irdai.gov.in/PublicAccess/LookUpPAN.aspx"
           }
@@ -464,6 +479,19 @@
           }
         ],
         "template": ""
+      },
+      {
+        "title": "Star NPS",
+        "meta": [
+          "Username hints: POP27, Sita.Rama"
+        ],
+        "links": [
+          {
+            "label": "Star NPS Login",
+            "url": "https://www.starnps.com/"
+          }
+        ],
+        "template": ""
       }
     ]
   },
@@ -593,7 +621,7 @@
     "tag": "RM contact details for mutual fund partners",
     "cards": [
       {
-        "title": "HDFC Mutual Fund",
+        "title": "360 ONE Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
           "RM Number: +91 98862 91668",
@@ -602,13 +630,17 @@
         "links": [
           {
             "label": "Visit Portal",
-            "url": "https://www.hdfcfund.com/"
+            "url": "https://www.360.one/asset/mutual-funds/home/"
+          },
+          {
+            "label": "Partner Login",
+            "url": "https://edge360.camsonline.com/signin"
           }
         ],
         "template": ""
       },
       {
-        "title": "SBI Mutual Fund",
+        "title": "Abakkus Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
           "RM Number: +91 98862 91668",
@@ -617,13 +649,13 @@
         "links": [
           {
             "label": "Visit Portal",
-            "url": "https://www.sbimf.com/"
+            "url": "https://www.abakkusmf.com/"
           }
         ],
         "template": ""
       },
       {
-        "title": "ICICI Prudential AMC",
+        "title": "Aditya Birla Sun Life Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
           "RM Number: +91 98862 91668",
@@ -632,13 +664,17 @@
         "links": [
           {
             "label": "Visit Portal",
-            "url": "https://www.icicipruamc.com/"
+            "url": "https://mutualfund.adityabirlacapital.com/"
+          },
+          {
+            "label": "Partner Login",
+            "url": "https://abslmfpartner.abslamc.com/ifa/"
           }
         ],
         "template": ""
       },
       {
-        "title": "Nippon India AMC",
+        "title": "AlphaGrep Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
           "RM Number: +91 98862 91668",
@@ -647,7 +683,37 @@
         "links": [
           {
             "label": "Visit Portal",
-            "url": "https://www.nipponindiaim.com/"
+            "url": "https://www.alphagrepmf.ai/home"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Angel One Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.angelonemf.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "ASK Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.askmutualfund.com/"
           }
         ],
         "template": ""
@@ -668,7 +734,7 @@
         "template": ""
       },
       {
-        "title": "Kotak Mutual Fund",
+        "title": "Bajaj Finserv Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
           "RM Number: +91 98862 91668",
@@ -677,13 +743,13 @@
         "links": [
           {
             "label": "Visit Portal",
-            "url": "https://www.kotakmf.com/"
+            "url": "https://www.bajajamc.com/"
           }
         ],
         "template": ""
       },
       {
-        "title": "Aditya Birla Sun Life AMC",
+        "title": "Bandhan Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
           "RM Number: +91 98862 91668",
@@ -692,13 +758,13 @@
         "links": [
           {
             "label": "Visit Portal",
-            "url": "https://abslmfpartner.abslamc.com/ifa/"
+            "url": "https://www.bandhanmutual.com/"
           }
         ],
         "template": ""
       },
       {
-        "title": "UTI Mutual Fund",
+        "title": "Bank of India Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
           "RM Number: +91 98862 91668",
@@ -707,13 +773,13 @@
         "links": [
           {
             "label": "Visit Portal",
-            "url": "https://www.utimf.com/"
+            "url": "https://www.boimf.in/"
           }
         ],
         "template": ""
       },
       {
-        "title": "DSP Mutual Fund",
+        "title": "Baroda BNP Paribas Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
           "RM Number: +91 98862 91668",
@@ -722,52 +788,7 @@
         "links": [
           {
             "label": "Visit Portal",
-            "url": "https://www.dspim.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Tata Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.tatamutualfund.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Mirae Asset Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.miraeassetmf.co.in/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Franklin Templeton",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.franklintempletonindia.com/"
+            "url": "https://www.barodabnpparibasmf.in/"
           }
         ],
         "template": ""
@@ -788,6 +809,141 @@
         "template": ""
       },
       {
+        "title": "Capitalmind Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://capitalmindmf.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Carnelian Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://carnelianmf.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Choice Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://choicemf.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "DSP Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.dspim.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Edelweiss Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.edelweissmf.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Franklin Templeton Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.franklintempletonindia.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Groww Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.growwmf.in/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "HDFC Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.hdfcfund.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Helios Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.heliosmf.in/"
+          }
+        ],
+        "template": ""
+      },
+      {
         "title": "HSBC Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
@@ -803,7 +959,7 @@
         "template": ""
       },
       {
-        "title": "IDBI Mutual Fund",
+        "title": "ICICI Prudential Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
           "RM Number: +91 98862 91668",
@@ -812,7 +968,22 @@
         "links": [
           {
             "label": "Visit Portal",
-            "url": "https://www.idbimutual.co.in/"
+            "url": "https://www.icicipruamc.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "IL&FS Mutual Fund (IDF)",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.ilfsinfrafund.com/"
           }
         ],
         "template": ""
@@ -828,6 +999,81 @@
           {
             "label": "Visit Portal",
             "url": "https://www.invescomutualfund.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "ITI Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.itiamc.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Jio BlackRock Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.jioblackrockamc.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "JM Financial Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.jmfinancialmf.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Kotak Mahindra Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.kotakmf.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Lakshya Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.lakshyafunds.com/"
           }
         ],
         "template": ""
@@ -863,6 +1109,51 @@
         "template": ""
       },
       {
+        "title": "Marcellus Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.marcellusmf.in/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Mirae Asset Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.miraeassetmf.co.in/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Monarch Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://monarchamc.in/"
+          }
+        ],
+        "template": ""
+      },
+      {
         "title": "Motilal Oswal Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
@@ -873,186 +1164,6 @@
           {
             "label": "Visit Portal",
             "url": "https://www.motilaloswalmf.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "PPFAS Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.ppfas.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Quant Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.quantmutual.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Union Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.unionmf.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Sundaram Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.sundarammutual.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Baroda BNP Paribas Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.barodabnpparibasmf.in/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Edelweiss Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.edelweissmf.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "IDFC FIRST Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.idfcfirstmf.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Bank Of India Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.bankofindiamutualfund.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Shriram Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.shrirammf.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Bandhan Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.bandhanmutual.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Groww Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://groww.in/mutual-funds"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Zerodha Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://zerodhafundhouse.com/"
           }
         ],
         "template": ""
@@ -1073,7 +1184,7 @@
         "template": ""
       },
       {
-        "title": "Samco Mutual Fund",
+        "title": "NEO Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
           "RM Number: +91 98862 91668",
@@ -1082,13 +1193,13 @@
         "links": [
           {
             "label": "Visit Portal",
-            "url": "https://partners.samcomf.com/login"
+            "url": "https://www.neomf.com/"
           }
         ],
         "template": ""
       },
       {
-        "title": "JM Financial Mutual Fund",
+        "title": "Nippon India Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
           "RM Number: +91 98862 91668",
@@ -1097,13 +1208,13 @@
         "links": [
           {
             "label": "Visit Portal",
-            "url": "https://www.jmfinancialmf.com/"
+            "url": "https://mf.nipponindiaim.com/"
           }
         ],
         "template": ""
       },
       {
-        "title": "JIO Mutual Fund",
+        "title": "NJ Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
           "RM Number: +91 98862 91668",
@@ -1112,13 +1223,17 @@
         "links": [
           {
             "label": "Visit Portal",
-            "url": "https://www.jiofinance.com/"
+            "url": "https://www.njmutualfund.com/"
+          },
+          {
+            "label": "Partner Login",
+            "url": "https://www.njindiaonline.in/"
           }
         ],
         "template": ""
       },
       {
-        "title": "ITI Mutual Fund",
+        "title": "Nuvama Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
           "RM Number: +91 98862 91668",
@@ -1127,7 +1242,71 @@
         "links": [
           {
             "label": "Visit Portal",
-            "url": "https://www.itimutualfund.com/"
+            "url": "https://nuvamamutualfund.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Old Bridge Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.oldbridgemf.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "PGIM India Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.pgimindia.com/mutual-funds"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "PPFAS Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://amc.ppfas.com/"
+          },
+          {
+            "label": "Partner Login",
+            "url": "https://partners.ppfas.com/dashboard"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "quant Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.quantmutual.com/"
           }
         ],
         "template": ""
@@ -1148,6 +1327,115 @@
         "template": ""
       },
       {
+        "title": "Samco Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.samcomf.com/"
+          },
+          {
+            "label": "Partner Login",
+            "url": "https://partners.samcomf.com/login"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "SBI Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.sbimf.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Shriram Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.shriramamc.in/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Sundaram Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.sundarammutual.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Tata Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.tatamutualfund.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Taurus Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.taurusmutualfund.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "The Wealth Company Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.wealthcompanyamc.in/"
+          }
+        ],
+        "template": ""
+      },
+      {
         "title": "Trust Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
@@ -1163,6 +1451,51 @@
         "template": ""
       },
       {
+        "title": "Unifi Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://unifimf.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "Union Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.unionmf.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
+        "title": "UTI Mutual Fund",
+        "meta": [
+          "RM Name: Vemuri Financial Services Team",
+          "RM Number: +91 98862 91668",
+          "RM Email: vemurifin@gmail.com"
+        ],
+        "links": [
+          {
+            "label": "Visit Portal",
+            "url": "https://www.utimf.com/"
+          }
+        ],
+        "template": ""
+      },
+      {
         "title": "WhiteOak Capital Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
@@ -1172,13 +1505,13 @@
         "links": [
           {
             "label": "Visit Portal",
-            "url": "https://www.whiteoakamc.com/"
+            "url": "https://mf.whiteoakamc.com/"
           }
         ],
         "template": ""
       },
       {
-        "title": "PGIM India Mutual Fund",
+        "title": "Zerodha CASE Mutual Fund",
         "meta": [
           "RM Name: Vemuri Financial Services Team",
           "RM Number: +91 98862 91668",
@@ -1187,187 +1520,7 @@
         "links": [
           {
             "label": "Visit Portal",
-            "url": "https://www.pgimindiamf.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Bajaj Finserv Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.bajajfinserv.in/finance/mutual-funds"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Helios Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.heliosmf.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Nuvama Asset Management",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.nuvamawealth.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "360 ONE Asset Management",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://edge360.camsonline.com/signin"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "PPFAS Asset Management",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://partners.ppfas.com/dashboard"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "AlphaGrep Asset Management",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.alphagrep.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Sundaram Asset Management",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.sundarammutual.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "WhiteOak Capital AMC",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.whiteoakamc.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Monarch Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: Amc.compliance@monarchamc.in"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://monarchamc.in/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "ASK Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: compliance@askmutualfund.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://askmutualfund.com"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "Lakshya Asset Management",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://lakshyafunds.com/"
-          }
-        ],
-        "template": ""
-      },
-      {
-        "title": "NJ Mutual Fund",
-        "meta": [
-          "RM Name: Vemuri Financial Services Team",
-          "RM Number: +91 98862 91668",
-          "RM Email: vemurifin@gmail.com"
-        ],
-        "links": [
-          {
-            "label": "Visit Portal",
-            "url": "https://www.njindiaonline.in/"
+            "url": "https://www.zerodhacasefunds.com/"
           }
         ],
         "template": ""

@@ -70,7 +70,7 @@ export default function Contact() {
                     id="name" 
                     name="name"
                     required
-                    placeholder="Your name" 
+                    placeholder={t('Your name')} 
                     className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-colors"
                   />
                 </div>
@@ -117,7 +117,7 @@ export default function Contact() {
                   id="message" 
                   name="message"
                   rows="4" 
-                  placeholder="Tell us about your timeline, budget, and preferences..." 
+                  placeholder={t('Tell us about your timeline, budget, and preferences...')} 
                   className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-colors resize-none"
                 ></textarea>
               </div>
@@ -171,8 +171,8 @@ export default function Contact() {
 
               <div className="mt-8 pt-8 border-t border-white/10">
                 <p className="text-xs text-gray-400 leading-relaxed">
-                  <strong className="text-gray-300">SEBI:</strong> Mutual Fund investments are subject to market risks. <br/><br/>
-                  <strong className="text-gray-300">IRDAI:</strong> Insurance is a subject matter of solicitation. Read all scheme documents and policy wordings carefully.
+                  <strong className="text-gray-300">SEBI:</strong> {t('Mutual Fund investments are subject to market risks.')} <br/><br/>
+                  <strong className="text-gray-300">IRDAI:</strong> {t('Insurance is a subject matter of solicitation. Read all scheme documents and policy wordings carefully.')}
                 </p>
               </div>
             </div>

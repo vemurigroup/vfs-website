@@ -11,7 +11,9 @@ import {
   PiggyBank,
   PieChart,
   CheckCircle2,
-  Vault
+  Vault,
+  Layers,
+  ArrowRight
 } from 'lucide-react'
 import { useLanguage } from '../i18n/useLanguage'
 
@@ -27,6 +29,19 @@ const solutions = [
       'Top-up SIP annually to beat inflation',
       'Use debt/hybrid for short horizons'
     ]
+  },
+  {
+    badge: 'Specialized Strategies',
+    title: 'Specialized Investment Funds (SIF)',
+    description: 'SEBI-regulated strategies between mutual funds and PMS — equity long-short, specialised debt and hybrid — for investors ready for ₹10 lakh+.',
+    icon: Layers,
+    color: 'bg-sky-500',
+    features: [
+      '₹10 lakh minimum per PAN, across strategies',
+      'Directory of 20+ AMC SIF offerings',
+      'Check ISID, liquidity & risk band first'
+    ],
+    link: { text: 'More about SIF', url: '/sif' }
   },
   {
     badge: 'Protection',
@@ -192,6 +207,15 @@ export default function Solutions() {
                       <span className="text-sm text-gray-700">{t(feature)}</span>
                     </div>
                   ))}
+                  {solution.link && (
+                    <a
+                      href={solution.link.url}
+                      className="inline-flex items-center pt-2 text-sm font-semibold text-primary-600 hover:text-primary-700 transition-colors"
+                    >
+                      {t(solution.link.text)}
+                      <ArrowRight className="w-4 h-4 ml-1.5" />
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>

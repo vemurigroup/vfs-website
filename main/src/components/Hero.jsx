@@ -119,8 +119,8 @@ export default function Hero() {
                     <Shield className="h-6 w-6 text-green-600" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-gray-900">Emergency Fund</h4>
-                    <p className="text-sm text-gray-500">6–12 months expenses securely parked.</p>
+                    <h4 className="font-bold text-gray-900">{t('Emergency Fund')}</h4>
+                    <p className="text-sm text-gray-500">{t('6–12 months expenses securely parked.')}</p>
                   </div>
                 </div>
 
@@ -129,8 +129,8 @@ export default function Hero() {
                     <Shield className="h-6 w-6 text-red-600" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-gray-900">Risk Cover</h4>
-                    <p className="text-sm text-gray-500">Term life 10–15× annual income + Health floater.</p>
+                    <h4 className="font-bold text-gray-900">{t('Risk Cover')}</h4>
+                    <p className="text-sm text-gray-500">{t('Term life 10–15× annual income + Health floater.')}</p>
                   </div>
                 </div>
 
@@ -139,14 +139,14 @@ export default function Hero() {
                     <TrendingUp className="h-6 w-6 text-primary-600" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-gray-900">Wealth Engine</h4>
-                    <p className="text-sm text-gray-500">Mutual Fund SIPs + NPS for long-term growth.</p>
+                    <h4 className="font-bold text-gray-900">{t('Wealth Engine')}</h4>
+                    <p className="text-sm text-gray-500">{t('Mutual Fund SIPs + NPS for long-term growth.')}</p>
                   </div>
                 </div>
               </div>
 
               <div className="mt-8 pt-6 border-t border-gray-100">
-                <p className="text-sm text-gray-600 italic">"Sequence matters: secure the downside first, then scale investments."</p>
+                <p className="text-sm text-gray-600 italic">"{t('Sequence matters: secure the downside first, then scale investments.')}"</p>
               </div>
             </div>
 

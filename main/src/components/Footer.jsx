@@ -2,6 +2,7 @@ import React from 'react'
 import { Phone, Mail, MapPin } from 'lucide-react'
 import { useLanguage } from '../i18n/useLanguage'
 import { scrollToId } from '../utils/scroll'
+import { ARN, ARN_HOLDER, BRAND, TAGLINE } from './arnConfig'
 
 export default function Footer({ onViewChange }) {
   const { t } = useLanguage()
@@ -76,6 +77,14 @@ export default function Footer({ onViewChange }) {
                   {t('VFS Office Benefits & Pricing')}
                 </button>
               </li>
+              <li>
+                <button
+                  onClick={() => { onViewChange?.('sif'); window.scrollTo(0,0); }}
+                  className="hover:text-primary-400 transition-colors text-left"
+                >
+                  {t('Specialized Investment Funds (SIF)')}
+                </button>
+              </li>
               <li><a href="https://vfs.vemurigroup.in/" target="_blank" rel="noopener noreferrer" className="hover:text-primary-400 transition-colors">{t('Client Login')}</a></li>
               <li><a href="#kyc" onClick={(e) => { e.preventDefault(); onViewChange?.('home'); setTimeout(() => scrollToId('kyc'), 150); }} className="hover:text-primary-400 transition-colors cursor-pointer">{t('KYC Services')}</a></li>
               <li><a href="#compliance" onClick={(e) => { e.preventDefault(); onViewChange?.('home'); setTimeout(() => scrollToId('compliance'), 150); }} className="hover:text-primary-400 transition-colors cursor-pointer">{t('Regulatory Disclosures')}</a></li>
@@ -108,12 +117,16 @@ export default function Footer({ onViewChange }) {
         </div>
 
         <div className="border-t border-gray-800 pt-8">
-          <p className="text-white font-bold text-sm">Vemuri Financial Services</p>
-          <p className="text-xs text-gray-400 mt-1">{t('A brand of Sita Rama Ranganadha Ramanujadasu Vemuri')}</p>
-          <p className="text-xs font-semibold text-gray-400 mt-1">{t('Name')}: Sita Rama Ranganadha Ramanujadasu Vemuri</p>
-          <p className="text-xs font-semibold text-gray-400 mt-1">{t('AMFI Registered Mutual Fund Distributor')} | ARN: 302882</p>
-          <p className="text-xs text-gray-500 mt-3 leading-relaxed max-w-3xl">
-            {t('Vemuri Financial Services is a Mutual Fund Distributor. Mutual Fund investments are subject to market risks. Read all scheme related documents carefully before investing.')}
+          <p className="text-white font-bold text-sm">{BRAND}</p>
+          {/* AMFI 1.3.6: name + tagline + ARN together, clear and legible */}
+          <p className="text-sm font-semibold text-gray-300 mt-1">
+            {ARN_HOLDER} — {TAGLINE} | <span className="whitespace-nowrap">{ARN}</span>
+          </p>
+          <p className="text-xs text-gray-400 mt-2 leading-relaxed max-w-3xl">
+            {t('Vemuri Financial Services is the brand name under which Sita Rama Ranganadha Ramanujadasu Vemuri, the ARN holder, acts as a Mutual Fund Distributor (MFD) and deals in the distribution of mutual funds.')}
+          </p>
+          <p className="text-xs text-gray-400 mt-2 leading-relaxed max-w-3xl">
+            {t('Mutual Fund investments are subject to market risks, read all scheme related documents carefully.')}
           </p>
           <p className="text-xs text-gray-500 mt-2">
             📧 <a href="mailto:vemurifin@gmail.com" className="hover:text-primary-400 transition-colors">vemurifin@gmail.com</a>
