@@ -17,7 +17,15 @@ This runs, in order, and stops at the first failure:
 | 1. Lint | `npm run lint` | oxlint over the codebase — must report no warnings |
 | 2. Translations | `npm run test:i18n` | Every string passed to `t()` exists in all 5 languages, and no language's text contains another Indian script |
 | 3. Build | `npm run build` | Production bundle in `dist/` (includes `.htaccess`, `sitemap.xml`) |
-| 4. Browser E2E | `npm run test:e2e` | 22 scenarios in headless Chrome/Edge against `dist/` (below) |
+| 4. Browser E2E | `npm run test:e2e` | 33 scenarios in headless Chrome/Edge against `dist/` (below) |
+
+**Partner Hub login for the tests**: the logged-in Partner Hub tests need the login in environment variables — it is never written in the repo:
+
+```bash
+PARTNER_USER=you@example.com PARTNER_PASS='your-password' npm test
+```
+
+Without them those two tests show as SKIP (the security test still runs). The preview server emulates the PHP login endpoint (`vite.config.js`); to test the real PHP endpoint, run the suite against Apache + PHP (see 1.2).
 
 Requirements: Node 22+ (the E2E script uses Node's built-in `WebSocket`) and Chrome or Edge installed. The browser is found automatically; set `CHROME_PATH` to override. No Playwright/Puppeteer dependency — `scripts/e2e.mjs` drives the browser over the DevTools protocol.
 
@@ -55,14 +63,25 @@ Scenarios covered:
 | 5 | Popular Calculators → "SIF Calculator" opens the calculator |
 | 6 | Solutions "More about SIF" navigates to `/sif` |
 | 7 | `/sif` deep link renders the full page (21 AMC rows, all sections, disclosure, document title) |
+| 7a | SIF videos: 3 cards, lazy thumbnails load, no YouTube player until play, then a `youtube-nocookie.com` player; third-party disclaimer present |
 | 8 | SIF calculator: default total matches the formula; ₹10 lakh check; shortfall message; changing the horizon recomputes |
 | 9 | SIF page jump links; Home button returns to `/` |
 | 10 | Browser Back from home returns to `/sif` |
 | 11 | Footer "Specialized Investment Funds (SIF)" opens the SIF view |
-| 12 | Partner Hub: Varicash, Star NPS, 59 AMFI AMCs present; IDBI / IDFC FIRST / JIO gone |
+| 11a | Partner Hub security: login card before any data; `/partner-data/partners.json`, `credentials.json` and the folder `.htaccess` refused (403); GET on the login endpoint 405; wrong password 401 + error shown; no partner data inside any JavaScript bundle |
+| 11b | Partner Hub (logged in): Private Equity → Vriddhi Money; RM mobile masked until View; Log out clears the data |
+| 12 | Partner Hub (logged in): Varicash, Star NPS, 59 AMFI AMCs present; IDBI / IDFC FIRST / JIO gone; no login usernames, hints or passwords shown |
 | 13 | Partner Hub "Main Website" returns home |
 | 14 | Every `target="_blank"` link on home, `/sif` and Partner Hub has `rel="noopener"` |
-| 15 | WhatsApp widget: form opens and builds the `api.whatsapp.com` URL with the entered details |
+| 15a | WhatsApp team panel: lists every person in `src/data/whatsappTeam.js` with topic and availability; button toggles to ✕; Escape closes |
+| 15b | WhatsApp: choosing a person opens the form addressed to them; submitting opens `api.whatsapp.com` with **that person's** number and the entered details |
+| 15f | Chat assistant opens with the greeting and every topic in `chatbotKnowledge.js`; header disclaimer present |
+| 15g | Chat: SIF topic answers, its "More about SIF" button opens `/sif` and closes the chat |
+| 15h | Chat: "which fund is best for SIP?" gets the no-advice answer; "are returns guaranteed?" the no-guarantee answer; gibberish the fallback; Escape closes |
+| 15i | Chat assistant translated (Hindi) |
+| 15c | GST Helper view loads with no third-party (CDN) script requests |
+| 15d | VFS Office free launch: no plans, prices or trial wording; free FAQ shown; footer link "VFS Office Benefits" |
+| 15e | No Content-Security-Policy violations on home, `/sif`, Partner Hub, GST Helper, VFS Office (plays a SIF video; meaningful when run against Apache with the CSP header) |
 | 16–20 | For each of hi / te / ta / kn / ml: SIF page and Compare table are translated, no English leaks, regulatory tagline stays verbatim English |
 | 21 | Mobile 375 px: hamburger opens, a link closes it; no horizontal overflow on home or `/sif` |
 
@@ -83,8 +102,8 @@ Every scenario also fails if the page throws a JavaScript exception or logs a co
 - **Expected**: The menu closes and the page scrolls to Compare.
 
 ### Test Case 4: WhatsApp Integration
-- **Steps**: Tap the green floating WhatsApp button, fill the form, tap "Continue to WhatsApp".
-- **Expected**: A new tab opens `api.whatsapp.com` for `919886291668`, message starting "Hello Vemuri Financial Services!".
+- **Steps**: Tap the green floating WhatsApp button; check the team panel (topic, name, availability dot); tap a person, fill the form, tap "Continue to WhatsApp".
+- **Expected**: WhatsApp opens a chat with **that person's** number (today: `919886291668`), message starting "Hello Vemuri Financial Services!". Outside working hours (Mon–Sat 10:00–19:00 IST) the dot shows "Away".
 
 ### Test Case 5: External Portal Links
 - **Steps**: Header → Login → "Client Login" and "Portal Login".

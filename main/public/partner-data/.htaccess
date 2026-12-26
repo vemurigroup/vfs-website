@@ -1,0 +1,9 @@
+# Partner Hub data and login hash. Never served directly — only the PHP
+# endpoint (api/partner-hub.php) reads these files, after checking the login.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

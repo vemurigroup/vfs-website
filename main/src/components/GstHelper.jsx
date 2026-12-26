@@ -5,10 +5,12 @@ import { PDFDocument } from 'pdf-lib'
 import JSZip from 'jszip'
 import * as XLSX from 'xlsx'
 import * as pdfjsLib from 'pdfjs-dist'
+import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import { useLanguage } from '../i18n/useLanguage'
 
-// Setup pdf.js worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`
+// pdf.js worker is bundled and served from our own origin (no third-party CDN
+// script, always the same version as pdfjs-dist, allowed by worker-src 'self').
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl
 
 export default function GstHelper({ onNavigateHome }) {
   const { t } = useLanguage()
@@ -37,7 +39,7 @@ export default function GstHelper({ onNavigateHome }) {
   }
 
   const extractInvoiceNumber = async (pdfBytes, currentPdfType) => {
-    const pdf = await pdfjsLib.getDocument({ data: pdfBytes }).promise
+    const pdf = await pdfjsLib.getDocument({ data: pdfBytes, isEvalSupported: false }).promise
     for (let p = 1; p <= pdf.numPages; p++) {
       const page = await pdf.getPage(p)
       const content = await page.getTextContent()

@@ -1,8 +1,20 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ExternalLink, Copy, Check, Users } from 'lucide-react'
-import partnerData from '../data/partnerData.json'
+import { ArrowLeft, ExternalLink, Copy, Check, Users, Lock, Eye, LogOut } from 'lucide-react'
 import { useLanguage } from '../i18n/useLanguage'
+
+// The partner data is NOT bundled into the website: it lives in the protected
+// public/partner-data/ folder and is returned by api/partner-hub.php only after
+// the login is checked on the server (salted PBKDF2 hash). It is kept in memory
+// only — refreshing the page asks for the login again.
+const API = `${import.meta.env.BASE_URL}api/partner-hub.php`
+
+// "+91 98765 43210" -> "+91 9•••• ••210" (keeps country code and last 3 digits)
+const maskNumber = (value) => {
+  let seen = 0
+  const total = (value.match(/\d/g) || []).length
+  return value.replace(/\d/g, (d) => { seen++; return seen <= 3 || seen > total - 3 ? d : '•' })
+}
 
 export default function PartnerHub({ onNavigateHome }) {
   const { t } = useLanguage()
@@ -17,6 +29,30 @@ export default function PartnerHub({ onNavigateHome }) {
   const [showRM, setShowRM] = useState(false)
   const [copiedId, setCopiedId] = useState(null)
   const [editedTemplates, setEditedTemplates] = useState({})
+  const [partnerData, setPartnerData] = useState(null)
+  const [login, setLogin] = useState({ username: '', password: '' })
+  const [loginState, setLoginState] = useState({ busy: false, error: '' })
+  const [revealed, setRevealed] = useState({})
+
+  const handleLogin = async (e) => {
+    e.preventDefault()
+    setLoginState({ busy: true, error: '' })
+    try {
+      const res = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(login),
+        cache: 'no-store',
+      })
+      if (res.status === 401) { setLoginState({ busy: false, error: 'Incorrect username or password.' }); return }
+      if (!res.ok) throw new Error(String(res.status))
+      setPartnerData(await res.json())
+      setLogin({ username: '', password: '' }) // don't keep the password around
+      setLoginState({ busy: false, error: '' })
+    } catch {
+      setLoginState({ busy: false, error: 'Could not load the Partner Hub. Please try again.' })
+    }
+  }
 
   const handleCopy = (text, id) => {
     navigator.clipboard.writeText(text)
@@ -49,7 +85,14 @@ export default function PartnerHub({ onNavigateHome }) {
               {t('Access partner dashboards, distributor portals, and relationship-manager details for all your financial services.')}
             </p>
           </div>
-          <div className="flex-shrink-0">
+          {partnerData && <div className="flex-shrink-0 flex flex-wrap gap-3">
+            <button
+              onClick={() => { setPartnerData(null); setRevealed({}); setShowRM(false) }}
+              className="inline-flex items-center justify-center px-5 py-3 rounded-full font-semibold bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 transition-all shadow-sm"
+            >
+              <LogOut className="w-5 h-5 mr-2" />
+              {t('Log out')}
+            </button>
             <button
               onClick={() => setShowRM(!showRM)}
               className={`inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold transition-all shadow-sm ${
@@ -61,11 +104,41 @@ export default function PartnerHub({ onNavigateHome }) {
               <Users className="w-5 h-5 mr-2" />
               {showRM ? t('Hide RM Details') : t('Show RM Details')}
             </button>
-          </div>
+          </div>}
         </div>
 
+        {/* Login — the partner data is only fetched after the server accepts it */}
+        {!partnerData && (
+          <form onSubmit={handleLogin} className="max-w-md mx-auto bg-white rounded-3xl border border-gray-100 shadow-xl p-8 space-y-4" aria-label={t('Partner Hub login')}>
+            <div className="w-14 h-14 rounded-2xl bg-primary-50 flex items-center justify-center mx-auto">
+              <Lock className="w-7 h-7 text-primary-600" />
+            </div>
+            <div className="text-center">
+              <h2 className="text-2xl font-bold text-gray-900">{t('Partner Hub login')}</h2>
+              <p className="text-sm text-gray-500 mt-1">{t('For Vemuri Financial Services team members only.')}</p>
+            </div>
+            <div>
+              <label htmlFor="ph-user" className="block text-sm font-semibold text-gray-700 mb-1">{t('Username')}</label>
+              <input id="ph-user" name="username" type="email" required autoComplete="username"
+                value={login.username} onChange={(e) => setLogin(l => ({ ...l, username: e.target.value }))}
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-primary-400 focus:ring-2 focus:ring-primary-100 outline-none text-sm" />
+            </div>
+            <div>
+              <label htmlFor="ph-pass" className="block text-sm font-semibold text-gray-700 mb-1">{t('Password')}</label>
+              <input id="ph-pass" name="password" type="password" required autoComplete="current-password"
+                value={login.password} onChange={(e) => setLogin(l => ({ ...l, password: e.target.value }))}
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-primary-400 focus:ring-2 focus:ring-primary-100 outline-none text-sm" />
+            </div>
+            {loginState.error && <p role="alert" className="text-sm text-red-600">{t(loginState.error)}</p>}
+            <button type="submit" disabled={loginState.busy}
+              className="w-full py-3 rounded-xl bg-primary-600 hover:bg-primary-700 disabled:opacity-60 text-white font-bold transition-colors">
+              {loginState.busy ? t('Checking…') : t('Log in')}
+            </button>
+          </form>
+        )}
+
         {/* Sections */}
-        <div className="space-y-16">
+        {partnerData && <div className="space-y-16">
           {partnerData.map((section) => {
             // Handle AMC grid differently if needed, but the structure handles it mostly well
             const isTemplate = section.id === 'templates'
@@ -112,10 +185,19 @@ export default function PartnerHub({ onNavigateHome }) {
                             const [key, ...valParts] = metaStr.split(':')
                             const val = valParts.join(':')
                             if(!val) return <p key={mIdx} className="text-sm text-gray-600">{metaStr}</p>
+                            // Fields listed in card.reveal (e.g. a partner's mobile) stay masked until "View".
+                            const revealKey = `${section.id}-${cIdx}-${mIdx}`
+                            const hidden = card.reveal?.includes(key.trim()) && !revealed[revealKey]
                             return (
-                              <p key={mIdx} className="text-sm">
-                                <span className="font-semibold text-gray-700">{key}:</span> 
-                                <span className="text-gray-600">{val}</span>
+                              <p key={mIdx} className="text-sm flex flex-wrap items-center gap-x-1">
+                                <span className="font-semibold text-gray-700">{key}:</span>
+                                <span className="text-gray-600">{hidden ? maskNumber(val) : val}</span>
+                                {hidden && (
+                                  <button type="button" onClick={() => setRevealed(r => ({ ...r, [revealKey]: true }))}
+                                    className="ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-50 hover:bg-primary-100 text-primary-700 text-xs font-semibold">
+                                    <Eye className="w-3.5 h-3.5" /> {t('View')}
+                                  </button>
+                                )}
                               </p>
                             )
                           })}
@@ -168,7 +250,7 @@ export default function PartnerHub({ onNavigateHome }) {
               </motion.section>
             )
           })}
-        </div>
+        </div>}
 
       </div>
     </div>

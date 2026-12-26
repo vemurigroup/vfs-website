@@ -14,6 +14,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import WhatsAppWidget from './components/WhatsAppWidget'
+import ChatAssistant from './components/ChatAssistant'
 import QuickActions from './components/QuickActions'
 import { scrollToId } from './utils/scroll'
 
@@ -134,6 +135,9 @@ function App() {
 
       {/* Floating WhatsApp Widget */}
       <WhatsAppWidget />
+
+      {/* Rule-based chat assistant (bottom-left) */}
+      <ChatAssistant currentView={currentView} onViewChange={setCurrentView} />
     </div>
   )
 }

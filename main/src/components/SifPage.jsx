@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import { useLanguage } from '../i18n/useLanguage'
 import SifCalculator from './SifCalculator'
+import SifVideos from './SifVideos'
 import ArnDisclosure from './ArnDisclosure'
 
 const about = [
@@ -82,6 +83,7 @@ const tools = [
 
 const jumpLinks = [
   { name: 'About SIF', id: 'sif-about' },
+  { name: 'Videos', id: 'sif-videos' },
   { name: 'Strategies', id: 'sif-strategies' },
   { name: 'AMC Directory', id: 'sif-amcs' },
   { name: 'Eligibility', id: 'sif-eligibility' },
@@ -211,6 +213,16 @@ export default function SifPage({ onNavigateHome }) {
             </motion.div>
           ))}
         </div>
+      </section>
+
+      {/* Videos */}
+      <section id="sif-videos" className="pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-32">
+        <SectionHead
+          eyebrow="Videos"
+          title="Watch and learn about SIFs"
+          lede="Short and in-depth explainers on what SIFs are, how their strategies work and the risks involved."
+        />
+        <SifVideos />
       </section>
 
       {/* Strategies */}

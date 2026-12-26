@@ -68,7 +68,7 @@ The live site (`fin.vemurigroup.in`) is hosted on GoDaddy shared hosting (cPanel
 ```bash
 cd main
 npm install
-npm test           # lint + translations + build + browser E2E — must end "22/22 passed"
+npm test           # lint + translations + build + browser E2E — must end "33/33 passed"
 npm run preview    # optional: look at the tested build at http://localhost:4173/
 ```
 
@@ -120,7 +120,7 @@ Alternatively, connect the GitHub repo in the [Vercel dashboard](https://vercel.
 | **Vercel deployment** | [vfs-website-three.vercel.app](https://vfs-website-three.vercel.app) |
 | **VFS Office (client back-office portal)** | [vfsoffice.vemurigroup.in](https://vfsoffice.vemurigroup.in/) |
 | **VFS client login** | [vfs.vemurigroup.in](https://vfs.vemurigroup.in/) |
-| **MyFamilyRecords (family & personal records vault)** | [myfamilyrecords.vemurigroup.in](http://myfamilyrecords.vemurigroup.in/) |
+| **MyFamilyRecords (family & personal records vault)** | [myfamilyrecords.vemurigroup.in](https://myfamilyrecords.vemurigroup.in/) |
 | **Email** | [vemurifin@gmail.com](mailto:vemurifin@gmail.com) |
 | **WhatsApp** | +91 98862 91668 |
 

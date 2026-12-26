@@ -44,7 +44,7 @@ To stop the server, press `Ctrl+C` in the terminal running it (or kill the proce
 
 ```bash
 npm install        # if not already installed
-npm test           # lint + translations + build + browser E2E — must end "22/22 passed"
+npm test           # lint + translations + build + browser E2E — must end "33/33 passed"
 ```
 
 `npm test` includes `npm run build`, so a passing run leaves a tested `dist/` folder ready to upload:
@@ -81,7 +81,7 @@ GoDaddy shared hosting plans serve static files from `public_html/`. There is no
 
 ### Option A: cPanel File Manager (no FTP client needed)
 
-1. Run `npm test` locally and confirm it ends with `22/22 passed`.
+1. Run `npm test` locally and confirm it ends with `33/33 passed`.
 2. Zip the **contents** of `dist/` (the files inside `dist/`, not the `dist` folder itself — and including the hidden `.htaccess`) into `site.zip`.
    > ⚠️ **Don't use Windows PowerShell 5.1's `Compress-Archive` or Explorer's "Send to → Compressed folder" for this.** PowerShell 5.1 writes paths with backslashes (`assets\index.js`); when cPanel's Linux server extracts the zip it creates files literally named `assets\index.js` instead of an `assets/` folder, and the site loads blank. Use 7-Zip, `tar -a -cf site.zip -C dist .` (Windows 10+ ships `tar`), or PowerShell 7's `Compress-Archive`. Check that `.htaccess` is in the zip — some tools skip dotfiles.
 3. Log in to GoDaddy → **My Products** → your hosting plan → **cPanel Admin**.
@@ -125,7 +125,23 @@ Both rules are in the one file on purpose: uploading `dist/` **replaces** whatev
 
 Real files (`/assets/*`, `/sitemap.xml`, `/robots.txt`, favicons) are served as-is. Unknown paths fall back to the home page rather than a 404.
 
-The Vercel staging site uses [`vercel.json`](vercel.json) for the same rewrite.
+The Vercel staging site uses [`vercel.json`](vercel.json) for the same rewrite and headers.
+
+### Partner Hub login (PHP)
+
+The Partner Hub (`?view=partner`) asks for a login. The partner data is **not** in the website code: it lives in `partner-data/partners.json`, a folder whose own `.htaccess` refuses every direct request. `api/partner-hub.php` checks the login against a salted PBKDF2 hash in `partner-data/credentials.json` and only then returns the data.
+
+- **Needs PHP** on the host (GoDaddy shared hosting has it). After uploading, check: `https://fin.vemurigroup.in/partner-data/partners.json` must show **403 Forbidden**, and the Partner Hub login must work. If the login says "Could not load the Partner Hub", PHP isn't running for this folder.
+- **Set / change the login** (do this before going live — the current password is weak and has appeared in this repo's history): `npm run partner-password -- <username> <new-password>`, then rebuild and upload. Only the hash is stored.
+- **`credentials.json` is not in git** (the repo is public). It exists only on the machine you build from and inside `dist/` you upload. On a fresh clone, run `npm run partner-password` once before building, or the login reports "not configured".
+- **`partners.json` is not in git either.** The GitHub repo is a public fork, and GitHub never allows a fork to be made private, so the Partner Hub data (RM names and mobiles) is kept only on the machine you build from — **back it up yourself** (e.g. a copy in your own cloud drive). It still goes to the server inside every `dist/`. To version it, move the project to a new private (non-fork) repository.
+- **Edit partner data** in `public/partner-data/partners.json` (cards, links, RM details). A field listed in a card's `"reveal"` array (e.g. `"RM Number"`) is masked until "View".
+
+### Security headers, caching and compression
+
+The same `.htaccess` also sends security headers (HSTS, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, Content-Security-Policy), blocks dotfiles and source maps, turns off directory listing, makes `index.html` revalidate on every visit (so uploads show immediately), caches hashed `assets/` for a year, and compresses text files.
+
+**The Content-Security-Policy only allows what the site uses today**: its own files, inline styles, the contact form's Google Apps Script endpoint (`script.google.com`), the Google Maps embed (`www.google.com`), and the SIF page videos (thumbnails from `i.ytimg.com`, player from `www.youtube-nocookie.com`). **If you add a new third-party service** (analytics, a chat widget, an embedded video, a font CDN), add its domain to the matching directive in both `public/.htaccess` and `vercel.json`, or the browser will block it. `npm run test:e2e` against Apache (see TESTING.md) reports any blocked request.
 
 ---
 

@@ -17,6 +17,7 @@ import {
   Phone,
   BarChart3,
   Vault,
+  Building2,
   Layers,
   ArrowRight
 } from 'lucide-react'
@@ -172,13 +173,24 @@ const services = [
     ]
   },
   {
+    badge: 'Private Markets',
+    title: 'Private Equity',
+    description: 'Explore private-market opportunities through our partner. High risk and illiquid — for experienced investors only. Connect with us for details.',
+    icon: Building2,
+    color: 'bg-rose-500',
+    links: [
+      { text: 'Talk to us', url: 'https://wa.me/919886291668?text=Hello%20Vemuri%20Financial%20Services!%20I%20would%20like%20more%20details%20on%20Private%20Equity.', type: 'web' },
+      { text: 'Connect', url: 'tel:+919886291668', type: 'phone' }
+    ]
+  },
+  {
     badge: 'Family & Personal Records',
     title: 'MyFamilyRecords',
     description: 'Store policies, investments, identity documents & nominee details in one secure, encrypted record book for your family or office.',
     icon: Vault,
     color: 'bg-violet-500',
     links: [
-      { text: 'Open MyFamilyRecords', url: 'http://myfamilyrecords.vemurigroup.in/', type: 'web' }
+      { text: 'Open MyFamilyRecords', url: 'https://myfamilyrecords.vemurigroup.in/', type: 'web' }
     ]
   }
 ]

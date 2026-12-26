@@ -6,12 +6,15 @@
 // Drives Chrome/Edge directly over the DevTools protocol — no Playwright or
 // Puppeteer dependency. Browser path: CHROME_PATH env var, else the usual
 // Chrome/Edge install locations. Needs Node 22+ (global WebSocket).
-import { spawn } from 'child_process'
+import { spawn, spawnSync } from 'child_process'
 import fs from 'fs'
 import os from 'os'
 import path from 'path'
+import { pathToFileURL } from 'url'
 
 const PORT = 9333
+const { WHATSAPP_TEAM } = await import(pathToFileURL(path.resolve('src/data/whatsappTeam.js')).href)
+const FIRST = WHATSAPP_TEAM[0]
 const PREVIEW_PORT = 4174
 const sleep = (ms) => new Promise(r => setTimeout(r, ms))
 
@@ -27,11 +30,25 @@ let BASE = process.argv[2]
 let preview
 if (!BASE) {
   if (!fs.existsSync('dist/index.html')) { console.error('dist/ missing — run `npm run build` first.'); process.exit(2) }
+  // A leftover preview server on this port would serve stale config/code and
+  // silently skew results — refuse to run instead.
+  try { await fetch(`http://localhost:${PREVIEW_PORT}`); console.error(`Port ${PREVIEW_PORT} is already in use (a leftover preview server?) — stop it and re-run.`); process.exit(2) } catch { /* free — good */ }
   preview = spawn(`npx vite preview --port ${PREVIEW_PORT} --strictPort`, { stdio: 'ignore', shell: true })
   BASE = `http://localhost:${PREVIEW_PORT}`
   for (let i = 0; i < 60; i++) { try { if ((await fetch(BASE)).ok) break } catch { /* starting */ } await sleep(500) }
 }
-const stopPreview = () => { if (preview) { if (process.platform === 'win32') spawn('taskkill', ['/pid', String(preview.pid), '/t', '/f'], { stdio: 'ignore' }); else preview.kill() } }
+// Stop the preview server we started. On Windows `shell: true` makes preview.pid
+// the cmd.exe wrapper, and killing it can leave the node process behind (Vite
+// 8.4+ then refuses to start another preview for this project) — so stop
+// whatever is listening on the preview port, synchronously, before exiting.
+const stopPreview = () => {
+  if (!preview) return
+  if (process.platform === 'win32') {
+    spawnSync('powershell.exe', ['-NoProfile', '-Command',
+      `Get-NetTCPConnection -LocalPort ${PREVIEW_PORT} -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }`], { stdio: 'ignore' })
+    spawnSync('taskkill', ['/pid', String(preview.pid), '/t', '/f'], { stdio: 'ignore' })
+  } else preview.kill()
+}
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'vfs-e2e-'))
 const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
@@ -62,6 +79,9 @@ async function connect() {
     if (msg.method === 'Runtime.consoleAPICalled' && msg.params.type === 'error') errors.push('console.error: ' + msg.params.args.map(a => a.value ?? a.description).join(' ').slice(0, 200))
   })
   await send('Page.enable'); await send('Runtime.enable')
+  // Record Content-Security-Policy violations on every page (only meaningful
+  // when the server sends the CSP header, e.g. Apache with dist/.htaccess).
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `window.__csp = []; document.addEventListener('securitypolicyviolation', e => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI))` })
   // Testing a local Apache copy with the shipped .htaccess: pretend TLS is
   // terminated upstream so the force-HTTPS rule doesn't redirect away.
   if (process.env.FORWARDED_HTTPS) { await send('Network.enable'); await send('Network.setExtraHTTPHeaders', { headers: { 'X-Forwarded-Proto': 'https' } }) }
@@ -90,10 +110,28 @@ const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN')
 
 // ---------------------------------------------------------------- tests
 const results = []
+const SKIP = Symbol('skip')
 async function test(name, fn) {
   const before = errors.length
-  try { await fn(); const errs = errors.slice(before); if (errs.length) throw new Error('runtime errors: ' + errs.join(' | ')); results.push([true, name]) }
+  try {
+    const r = await fn()
+    if (r === SKIP) { results.push([null, name, 'set PARTNER_USER and PARTNER_PASS to run']); return }
+    const errs = errors.slice(before); if (errs.length) throw new Error('runtime errors: ' + errs.join(' | ')); results.push([true, name])
+  }
   catch (e) { results.push([false, name, e.message]) }
+}
+
+// Partner Hub login for the logged-in tests — from the environment only, never
+// written in this (public) file. Without it those tests are reported as SKIP.
+const PARTNER_USER = process.env.PARTNER_USER
+const PARTNER_PASS = process.env.PARTNER_PASS
+async function partnerLogin() {
+  await go('/?view=partner', `!!document.getElementById('ph-user')`)
+  await ev(`(() => { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    for (const [id, v] of [['ph-user', ${JSON.stringify(PARTNER_USER || '')}], ['ph-pass', ${JSON.stringify(PARTNER_PASS || '')}]]) { const i = document.getElementById(id); set.call(i, v); i.dispatchEvent(new Event('input', { bubbles: true })) } })()`)
+  await sleep(50)
+  await ev(`document.getElementById('ph-user').form.requestSubmit()`)
+  await waitFor(`document.body.innerText.includes('Varicash')`, 15000)
 }
 const assert = (c, msg) => { if (!c) throw new Error(msg) }
 
@@ -128,12 +166,12 @@ await test('Compliance section: ARN holder, brand, SIF risk warning', async () =
   assert(c.includes('Investments in Specialized Investment Fund involves relatively higher risk'), 'SEBI SIF warning')
 })
 
-await test('AMFI wording: no advisory terms or outcome claims (outside client testimonials)', async () => {
+await test('AMFI wording: no advisory terms or outcome claims (outside client testimonials and third-party source names)', async () => {
   // AMFI Code of Conduct 5(g) (no adviser/consultant-type terms), 4(b)/(g)/(h)
   // (no exaggerated, indicative or "safe"/assured-return claims).
   for (const url of ['/', '/sif']) {
     await go(url)
-    const body = await ev(`(() => { const c = document.body.cloneNode(true); c.querySelector('#testimonialsSec')?.remove(); return c.innerText })()`)
+    const body = await ev(`(() => { const c = document.body.cloneNode(true); c.querySelector('#testimonialsSec')?.remove(); c.querySelectorAll('[data-third-party]').forEach(n => n.remove()); return c.innerText })()`)
     const hits = body.match(/\b(get advice|advisor|advisory|consultation|consultant|financial planning|wealth manager|inflation-beating|beat inflation|better returns than|safe investment|consistently grows|₹1Cr)\b/gi)
     assert(!hits, `${url}: ${[...new Set(hits || [])].join(', ')}`)
   }
@@ -164,6 +202,21 @@ await test('/sif direct load (deep link) renders full page', async () => {
   assert(t.includes('Distributor disclosure') && t.includes('ARN holder') && t.includes('ARN-302882'), 'disclosure block')
   assert(t.includes('SEBI-mandated risk warning'), 'SEBI warning')
   assert(await ev(`document.title.includes('Specialized Investment Funds')`), 'document title')
+})
+
+await test('SIF videos: 3 cards, thumbnail only until play, then youtube-nocookie player', async () => {
+  await go('/sif', `!!document.getElementById('sif-videos')`)
+  const cards = await ev(`document.querySelectorAll('#sif-videos button[aria-label^="Play video"]').length`)
+  assert(cards === 3, 'video cards = ' + cards)
+  assert(await ev(`document.querySelectorAll('#sif-videos iframe').length === 0`), 'no YouTube player before play')
+  assert(await ev(`[...document.querySelectorAll('#sif-videos img')].every(i => i.src.startsWith('https://i.ytimg.com/vi/'))`), 'thumbnails from i.ytimg.com')
+  await ev(`document.getElementById('sif-videos').scrollIntoView()`) // thumbnails are loading="lazy"
+  await waitFor(`[...document.querySelectorAll('#sif-videos img')].every(i => i.complete && i.naturalWidth > 0)`, 15000)
+  assert(await ev(`document.getElementById('sif-videos').innerText.includes('not a recommendation by Vemuri Financial Services')`), 'third-party disclaimer')
+  await ev(`document.querySelector('#sif-videos button[aria-label^="Play video"]').click()`)
+  await waitFor(`!!document.querySelector('#sif-videos iframe')`)
+  assert(await ev(`document.querySelector('#sif-videos iframe').src.startsWith('https://www.youtube-nocookie.com/embed/')`), 'privacy-enhanced player')
+  await sleep(1500) // give the player time to load (CSP check happens in the later test)
 })
 
 await test('SIF calculator math + minimum-threshold check', async () => {
@@ -201,13 +254,65 @@ await test('Footer "Specialized Investment Funds (SIF)" opens SIF view', async (
   await waitFor(`location.pathname === '/sif'`)
 })
 
+await test('Partner Hub security: login required, data and hash not downloadable, wrong password rejected', async () => {
+  await go('/?view=partner', `!!document.getElementById('ph-user')`)
+  let t = await text()
+  assert(t.includes('Partner Hub login') && !t.includes('Varicash') && !t.includes('Vriddhi'), 'partner data visible before login')
+  const status = await ev(`(async () => {
+    const get = async (u, o) => (await fetch(u, { cache: 'no-store', ...o })).status
+    return {
+      data: await get('/partner-data/partners.json'),
+      hash: await get('/partner-data/credentials.json'),
+      apiGet: await get('/api/partner-hub.php'),
+      wrong: await get('/api/partner-hub.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: 'vemurifin@gmail.com', password: 'wrong-password' }) }),
+    }
+  })()`)
+  assert(status.data === 403 && status.hash === 403, `direct access must be refused: data=${status.data} hash=${status.hash}`)
+  assert(status.apiGet === 405, 'GET on the login endpoint: ' + status.apiGet)
+  assert(status.wrong === 401, 'wrong password: ' + status.wrong)
+  // UI shows the error for a wrong password
+  await ev(`(() => { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    for (const [id, v] of [['ph-user', 'vemurifin@gmail.com'], ['ph-pass', 'wrong-password']]) { const i = document.getElementById(id); set.call(i, v); i.dispatchEvent(new Event('input', { bubbles: true })) } })()`)
+  await ev(`document.getElementById('ph-user').form.requestSubmit()`)
+  await waitFor(`document.body.innerText.includes('Incorrect username or password.')`, 10000)
+  // the partner data must not be inside any of the site's JavaScript
+  const leaked = await ev(`(async () => { const srcs = [...new Set(performance.getEntriesByType('resource').map(r => r.name).filter(u => u.endsWith('.js')))];
+    for (const s of srcs) { const js = await (await fetch(s)).text(); if (/Vriddhi|Varicash/.test(js)) return s } return '' })()`)
+  assert(!leaked, 'partner data found in ' + leaked)
+})
+
 await test('Partner Hub: Varicash, Star NPS, 59 AMFI AMCs, no defunct AMCs', async () => {
-  await go('/?view=partner', `document.body.innerText.includes('Varicash')`)
+  if (!PARTNER_USER || !PARTNER_PASS) return SKIP
+  await partnerLogin()
   const t = await text()
-  assert(t.includes('Varicash') && t.includes('Star NPS') && t.includes('POP27, Sita.Rama'), 'new cards')
+  assert(t.includes('Varicash') && t.includes('Star NPS'), 'new cards')
+  // Security: the hub is public — no login usernames, IDs, hints or passwords.
+  const leaks = t.match(/Username\s*:|Username hints|Login\s*:\s*\w|Welcome@123|POP27|BRGHV302882|31453E|IFA00000649/g)
+  assert(!leaks, 'credentials shown: ' + [...new Set(leaks || [])].join(', '))
   assert(await ev(`!!document.querySelector('a[href="https://app.partners.varicash.com/dashboard"]') && !!document.querySelector('a[href="https://www.starnps.com/"]')`), 'new links')
   for (const gone of ['IDBI Mutual Fund', 'IDFC FIRST Mutual Fund', 'JIO Mutual Fund']) assert(!t.includes(gone), 'still listed: ' + gone)
   for (const added of ['Abakkus Mutual Fund', 'Zerodha CASE Mutual Fund', 'The Wealth Company Mutual Fund', 'Jio BlackRock Mutual Fund']) assert(t.includes(added), 'missing: ' + added)
+})
+
+await test('Partner Hub: Private Equity → Vriddhi Money, mobile hidden until View', async () => {
+  if (!PARTNER_USER || !PARTNER_PASS) return SKIP
+  await partnerLogin()
+  const pe = `document.getElementById('private-equity')`
+  assert(await ev(`!!${pe} && ${pe}.innerText.includes('Vriddhi Money')`), 'Private Equity section / Vriddhi card')
+  assert(await ev(`!!${pe}.querySelector('a[href="https://www.vriddhimoney.com/"]')`), 'website link')
+  assert(await clickText('button', 'Show RM Details'), 'Show RM Details')
+  await waitFor(`${pe}.innerText.includes('RM Number')`)
+  // No real number in this (public) file — check the masking pattern instead:
+  // masked "+91 9•••• ••123" before View, full "+91 98765 43123" after, same last 3 digits.
+  const rmNumber = async () => ((await ev(`${pe}.innerText`)).match(/RM Number:\s*(\+91[\d•\s]*\d)/) || [])[1]?.trim() || ''
+  const masked = await rmNumber()
+  assert(/^\+91 \d[\d•\s]*•[\d•\s]*\d{3}$/.test(masked), 'number must be masked before View: ' + masked)
+  assert(await clickText(`#private-equity button`, 'View'), 'View button')
+  for (let i = 0; i < 50 && (await rmNumber()).includes('•'); i++) await sleep(100)
+  const shown = await rmNumber()
+  assert(/^\+91 \d{5} \d{5}$/.test(shown) && shown.slice(-3) === masked.slice(-3), 'revealed number: ' + shown)
+  assert(await clickText('button', 'Log out'), 'Log out')
+  await waitFor(`!!document.getElementById('ph-user') && !document.body.innerText.includes('Vriddhi')`)
 })
 
 await test('Partner Hub "Main Website" returns home', async () => {
@@ -224,11 +329,26 @@ await test('All external target=_blank links use rel=noopener', async () => {
   }
 })
 
-await test('WhatsApp widget opens form and builds the WhatsApp URL', async () => {
+await test('WhatsApp team panel: lists team, toggles, Escape closes', async () => {
+  await go('/')
+  assert(await ev(`(() => { const b = document.querySelector('button[aria-label="Chat on WhatsApp"]'); b.click(); return !!b })()`), 'fab')
+  await waitFor(`!!document.querySelector('[role=dialog][aria-label="Welcome to Vemuri Financial Services"]')`)
+  const panel = await ev(`document.querySelector('[role=dialog]').innerText`)
+  for (const m of WHATSAPP_TEAM) assert(panel.includes(m.name) && panel.includes(m.role), 'team member row: ' + m.name)
+  assert(/Available now|Away · replies next working day/.test(panel), 'availability status')
+  assert(await ev(`document.querySelector('button[aria-expanded]').getAttribute('aria-label') === 'Close'`), 'fab becomes Close')
+  await ev(`window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`)
+  await waitFor(`!document.querySelector('[role=dialog]')`)
+})
+
+await test('WhatsApp: pick team member, fill form, opens WhatsApp to their number', async () => {
   await go('/')
   await ev(`window.__opened = []; window.open = (u) => { window.__opened.push(u); return null }`)
   assert(await ev(`(() => { const b = document.querySelector('button[aria-label="Chat on WhatsApp"]'); b.click(); return !!b })()`), 'fab')
+  await waitFor(`!!document.querySelector('[role=dialog] li button')`)
+  await ev(`document.querySelector('[role=dialog] li button').click()`)
   await waitFor(`document.body.innerText.includes('Start a Conversation')`)
+  assert(await ev(`document.body.innerText.includes(${JSON.stringify(FIRST.name + ' · ' + FIRST.role)})`), 'form header shows chosen person')
   // The Contact section has its own form with the same field names — scope
   // everything to the form that owns the "Continue to WhatsApp" button.
   const WA_FORM = `[...document.querySelectorAll('form')].find(f => f.innerText.includes('Continue to WhatsApp'))`
@@ -246,7 +366,7 @@ await test('WhatsApp widget opens form and builds the WhatsApp URL', async () =>
     submitBtns: [...document.querySelectorAll('button[type=submit]')].map(b => b.textContent.trim() + (b.offsetParent ? ':visible' : ':hidden'))
   })`)
   const u = await ev('window.__opened[0] || ""')
-  assert(u.startsWith('https://api.whatsapp.com/send/?phone=919886291668') && u.includes('Hello Vemuri Financial Services!') && u.includes('Test User'), `url="${u}" clicked=${clicked} diag=${diag}`)
+  assert(u.startsWith('https://api.whatsapp.com/send/?phone=' + FIRST.phone) && u.includes('Hello Vemuri Financial Services!') && u.includes('Test User'), `url="${u}" clicked=${clicked} diag=${diag}`)
 })
 
 
@@ -282,9 +402,98 @@ await test('Mobile (375px): hamburger opens menu, link closes it', async () => {
   await send('Emulation.clearDeviceMetricsOverride')
 })
 
+await test('Chat assistant: opens with greeting and every service topic', async () => {
+  const { TOPICS } = await import(pathToFileURL(path.resolve('src/data/chatbotKnowledge.js')).href)
+  await go('/')
+  assert(await ev(`(() => { const b = document.querySelector('button[aria-label="Open chat assistant"]'); b?.click(); return !!b })()`), 'launcher')
+  await waitFor(`!!document.querySelector('[role=dialog][aria-label="VFS Assistant"]')`)
+  const panel = await ev(`document.querySelector('[role=dialog][aria-label="VFS Assistant"]').innerText`)
+  assert(panel.includes("Hi! I'm the VFS Assistant"), 'greeting')
+  for (const tp of TOPICS) assert(panel.includes(tp.label), 'topic chip missing: ' + tp.label)
+  assert(panel.includes('not investment advice'), 'disclaimer in header')
+})
+
+await test('Chat assistant: topic chip answers and its action navigates (SIF → /sif)', async () => {
+  const DLG = `document.querySelector('[role=dialog][aria-label="VFS Assistant"]')`
+  assert(await clickText('[role=dialog] button', 'Specialized Investment Funds (SIF)'), 'SIF chip')
+  await waitFor(`${DLG}.innerText.includes('₹10 lakh per PAN')`)
+  assert(await clickText('[role=dialog] button', 'More about SIF'), 'action button')
+  await waitFor(`location.pathname === '/sif' && !!document.getElementById('sif-amcs')`)
+  assert(await ev(`!document.querySelector('[role=dialog][aria-label="VFS Assistant"]')`), 'panel closes after in-page navigation')
+})
+
+await test('Chat assistant: no-advice answer, fallback, Escape closes', async () => {
+  const DLG = `document.querySelector('[role=dialog][aria-label="VFS Assistant"]')`
+  const ask = async (q) => {
+    await ev(`(() => { const i = ${DLG}.querySelector('input'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, ${JSON.stringify(q)}); i.dispatchEvent(new Event('input', { bubbles: true })) })()`)
+    await sleep(50)
+    await ev(`${DLG}.querySelector('form').requestSubmit()`)
+    await sleep(250)
+  }
+  await go('/')
+  await ev(`document.querySelector('button[aria-label="Open chat assistant"]').click()`)
+  await waitFor(`!!${DLG}`)
+  await ask('which fund is best for SIP?')
+  assert(await ev(`${DLG}.innerText.includes("we don't give investment advice or recommend specific funds")`), 'advice question must get the no-advice answer')
+  await ask('are returns guaranteed?')
+  assert(await ev(`${DLG}.innerText.includes('not guaranteed')`), 'guarantee answer')
+  await ask('qwertyuiop')
+  assert(await ev(`${DLG}.innerText.includes("Sorry, I didn't catch that")`), 'fallback')
+  await ev(`window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`)
+  await waitFor(`!${DLG}`)
+})
+
+await test('Chat assistant: translated (Hindi)', async () => {
+  await ev(`localStorage.setItem('vfs-language', 'hi')`)
+  try {
+    await go('/')
+    await waitFor(`!!document.querySelector('button[aria-label="चैट सहायक खोलें"]')`)
+    await ev(`document.querySelector('button[aria-label="चैट सहायक खोलें"]').click()`)
+    await waitFor(`!!document.querySelector('[role=dialog][aria-label="VFS सहायक"]')`)
+    const p = await ev(`document.querySelector('[role=dialog]').innerText`)
+    assert(p.includes('नमस्ते! मैं VFS सहायक हूं') && p.includes('म्यूचुअल फंड और SIP'), 'Hindi greeting and topics')
+  } finally {
+    await ev(`localStorage.removeItem('vfs-language')`) // never leak the language into later tests
+  }
+})
+
+await test('GST Helper view loads (bundled pdf.js worker, no CDN)', async () => {
+  await go('/?view=gst', `document.body.innerText.includes('GST & PDF Helper')`)
+  const cdn = await ev(`performance.getEntriesByType('resource').map(r => r.name).filter(u => /cdnjs|unpkg|jsdelivr/.test(u))`)
+  assert(cdn.length === 0, 'third-party script requested: ' + cdn.join(', '))
+})
+
+await test('VFS Office free launch: no plans, prices or trial wording', async () => {
+  await go('/?view=vfs-benefits', `document.body.innerText.includes('Create Your Free Account')`)
+  const t = await text()
+  for (const gone of ['Plans & Pricing', '₹49', '₹99', '₹1,999', '30-day', 'full trial free', 'Upgrade only when']) assert(!t.includes(gone), 'still shown: ' + gone)
+  assert(t.includes('How much does it cost?'), 'free FAQ')
+  const f = await ev(`document.querySelector('footer').innerText`)
+  assert(f.includes('VFS Office Benefits') && !f.includes('Benefits & Pricing'), 'footer label')
+})
+
+await test('No Content-Security-Policy violations on any page visited', async () => {
+  const seen = []
+  for (const url of ['/', '/sif', '/?view=partner', '/?view=gst', '/?view=vfs-benefits']) {
+    await go(url)
+    await sleep(500)
+    if (url === '/sif') {
+      // load the YouTube thumbnails and start one player so frame-src/img-src are exercised
+      await ev(`document.getElementById('sif-videos')?.scrollIntoView()`)
+      await sleep(800)
+      await ev(`document.querySelector('#sif-videos button[aria-label^="Play video"]')?.click()`)
+      await sleep(2500)
+    }
+    seen.push(...(await ev('window.__csp || []')).map(v => url + ': ' + v))
+  }
+  assert(seen.length === 0, seen.slice(0, 5).join(' | '))
+})
+
 // ---------------------------------------------------------------- report
 ws.close(); chrome.kill(); stopPreview()
-const pass = results.filter(r => r[0]).length
-for (const [ok, name, err] of results) console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : '\n      -> ' + err}`)
-console.log(`\n${pass}/${results.length} passed`)
-process.exit(pass === results.length ? 0 : 1)
+const pass = results.filter(r => r[0] === true).length
+const skipped = results.filter(r => r[0] === null).length
+const failed = results.filter(r => r[0] === false).length
+for (const [ok, name, err] of results) console.log(`${ok === null ? 'SKIP' : ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : '\n      -> ' + err}`)
+console.log(`\n${pass}/${results.length - skipped} passed${skipped ? ` (${skipped} skipped — set PARTNER_USER and PARTNER_PASS to run the logged-in Partner Hub tests)` : ''}`)
+process.exit(failed ? 1 : 0)

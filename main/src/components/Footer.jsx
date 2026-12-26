@@ -2,6 +2,7 @@ import React from 'react'
 import { Phone, Mail, MapPin } from 'lucide-react'
 import { useLanguage } from '../i18n/useLanguage'
 import { scrollToId } from '../utils/scroll'
+import { HIDE_PREMIUM } from '../config'
 import { ARN, ARN_HOLDER, BRAND, TAGLINE } from './arnConfig'
 
 export default function Footer({ onViewChange }) {
@@ -74,7 +75,7 @@ export default function Footer({ onViewChange }) {
                   onClick={() => { onViewChange?.('vfs-benefits'); window.scrollTo(0,0); }}
                   className="hover:text-primary-400 transition-colors text-left"
                 >
-                  {t('VFS Office Benefits & Pricing')}
+                  {t(HIDE_PREMIUM ? 'VFS Office Benefits' : 'VFS Office Benefits & Pricing')}
                 </button>
               </li>
               <li>

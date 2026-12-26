@@ -35,6 +35,7 @@ export default function Header({ currentView, onViewChange }) {
   ]
   const partnerMoreLinks = [
     { name: 'Commodity', href: '#commodity' },
+    { name: 'Private Equity', href: '#private-equity' },
     { name: 'AMC Directory', href: '#amcSection' },
     { name: 'Compliance', href: '#compliance' },
   ]
@@ -90,9 +91,12 @@ export default function Header({ currentView, onViewChange }) {
           <a href="#" onClick={(e) => { e.preventDefault(); onViewChange('home'); window.scrollTo(0,0); }} className="flex items-center space-x-3 md:space-x-4">
             <div className="shine-wrapper rounded-xl flex-shrink-0">
               <img 
-                src={`${import.meta.env.BASE_URL}vemurifinance_logo.png`}
-                alt="Vemuri Financial Services Logo" 
-                className="h-16 md:h-24 w-auto object-contain block" 
+                src={`${import.meta.env.BASE_URL}vemurifinance_logo-192.png`}
+                alt="Vemuri Financial Services Logo"
+                width="192"
+                height="192"
+                fetchPriority="high"
+                className="h-16 md:h-24 w-auto object-contain block"
                 onError={(e) => e.target.style.display = 'none'} 
               />
             </div>
@@ -199,7 +203,7 @@ export default function Header({ currentView, onViewChange }) {
                       {t('MyFamilyRecords')}
                     </span>
                     <a
-                      href="http://myfamilyrecords.vemurigroup.in/"
+                      href="https://myfamilyrecords.vemurigroup.in/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-4 py-2.5 text-left text-sm font-semibold text-gray-700 hover:bg-primary-50 hover:text-primary-600 rounded-lg transition-colors"
@@ -321,7 +325,7 @@ export default function Header({ currentView, onViewChange }) {
                 {t('MyFamilyRecords')}
               </span>
               <a
-                href="http://myfamilyrecords.vemurigroup.in/"
+                href="https://myfamilyrecords.vemurigroup.in/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-left px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-primary-50 hover:text-primary-700 rounded-xl"

@@ -12,6 +12,7 @@ import {
   PieChart,
   CheckCircle2,
   Vault,
+  Building2,
   Layers,
   ArrowRight
 } from 'lucide-react'
@@ -138,6 +139,19 @@ const solutions = [
       'Can help reduce overall portfolio volatility',
       'Aims for steadier long-term growth (not guaranteed)'
     ]
+  },
+  {
+    badge: 'Private Markets',
+    title: 'Private Equity',
+    description: 'For experienced investors looking beyond listed markets. These are not mutual fund products — they are high risk and illiquid, and we act as a referral partner. Connect with us for details.',
+    icon: Building2,
+    color: 'bg-rose-500',
+    features: [
+      'Access through our partner',
+      'Long holding periods; exits are not guaranteed',
+      'You may lose some or all of your capital'
+    ],
+    link: { text: 'Connect with us for details', url: '#contact' }
   },
   {
     badge: 'Family & Personal Records',

@@ -1,5 +1,7 @@
 # Ships with every build (Vite copies public/ into dist/). Uploading dist/
-# replaces any .htaccess already on the server, so both rules live here.
+# replaces any .htaccess already on the server, so every rule lives here.
+
+# ---------------------------------------------------------------- routing
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
@@ -10,9 +12,55 @@
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Never serve dotfiles (.htaccess, .git, .env…) or source maps.
+  RewriteRule (^|/)\. - [F,L]
+  RewriteRule \.map$ - [F,L]
+
   # SPA fallback: /sif is a client-side route (see SIF_PATH in src/App.jsx),
   # so any path that isn't a real file or folder is served index.html.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
+</IfModule>
+
+Options -Indexes
+
+# ---------------------------------------------------------------- security headers
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  # Allows only what the site uses: own scripts/styles (+ inline styles from
+  # the animation library), the contact form's Google Apps Script endpoint,
+  # the Google Maps embed, the SIF page's YouTube videos (thumbnails from
+  # i.ytimg.com, player from youtube-nocookie.com, loaded only on play) and
+  # the bundled pdf.js worker. Update this if a new
+  # third-party service is added — see DEPLOYMENT.md "Security headers".
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+</IfModule>
+
+# ---------------------------------------------------------------- caching
+# index.html must be revalidated on every visit so a new upload shows up
+# immediately (it points at the new hashed files). Hashed assets never
+# change, so they can be cached for a year.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "^(sitemap\.xml|robots\.txt|manifest\.json)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <FilesMatch "\.(png|ico|svg|webp|jpe?g)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+# ---------------------------------------------------------------- compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/manifest+json application/xml image/svg+xml
 </IfModule>

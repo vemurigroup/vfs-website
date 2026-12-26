@@ -1,7 +1,7 @@
 // Translation coverage check — `npm run test:i18n` (run from main/).
 // Collects every string the app passes to t(): literal t('...') calls plus
 // the data arrays rendered via t(item.x), JSX props like <SectionHead
-// title="..." />, and Partner Hub section headings from partnerData.json.
+// title="..." />, and Partner Hub section headings from public/partner-data/partners.json.
 // Fails (exit 1) if any string is missing from any language, or if a
 // language's text contains another Indian script (copy/paste slips).
 // --dump writes the missing strings to $OUT (default missing.json).
@@ -28,6 +28,16 @@ export function extract() {
   // Dynamic t(obj.prop) / t(item): pull string values out of the data
   // arrays those calls iterate over.
   const add = (k, f) => { if (!k.trim()) return; if (!keys.has(k)) keys.set(k, new Set()); keys.get(k).add(f) }
+
+  // Conditional wording: t(FLAG ? 'one' : 'other') — both sides are rendered
+  // depending on the flag, so both must be translated.
+  for (const f of files) {
+    const s = fs.readFileSync(f, 'utf8')
+    for (const m of s.matchAll(/\bt\(\s*[\w.!]+\s*\?\s*(['"])((?:\\.|(?!\1).)*)\1\s*:\s*(['"])((?:\\.|(?!\3).)*)\3\s*\)/g)) {
+      add(m[2].replace(/\\(['"\\])/g, '$1'), path.basename(f))
+      add(m[4].replace(/\\(['"\\])/g, '$1'), path.basename(f))
+    }
+  }
   const unq = (q, k) => (q === '`' ? k : k.replace(/\\(['"\\])/g, '$1'))
   const STR = `(['"\`])((?:\\\\.|(?!\\1)[^\\\\])*?)\\1`
   for (const f of files) {
@@ -48,10 +58,29 @@ export function extract() {
       for (const a of arrays) for (const m of a.matchAll(new RegExp(STR, 'g'))) add(unq(m[1], m[2]), base)
     }
   }
+  // Sentence-like UPPER_CASE string constants in components (e.g. the chat
+  // assistant's GREETING / FALLBACK), rendered via t(message.text).
+  for (const f of files) {
+    const s = fs.readFileSync(f, 'utf8')
+    for (const m of s.matchAll(/^const [A-Z][A-Z0-9_]*\s*=\s*(['"])((?:\\.|(?!\1).)*)\1/gm)) {
+      if (/\s/.test(m[2]) && m[2].length > 15) add(m[2].replace(/\\(['"\\])/g, '$1'), path.basename(f))
+    }
+  }
+
+  // Chat assistant knowledge base (src/data/chatbotKnowledge.js): every
+  // label and answer is shown via t(); keywords/targets are not.
+  const kb = fs.readFileSync('src/data/chatbotKnowledge.js', 'utf8').split(/\r?\n/).filter(l => !/^\s*\/\//.test(l)).join('\n')
+  for (const m of kb.matchAll(/\b(label|answer)\s*:\s*(['"])((?:\\.|(?!\2).)*)\2/g)) add(m[3].replace(/\\(['"\\])/g, '$1'), 'chatbotKnowledge.js')
+
+  // WhatsApp team topics (src/data/whatsappTeam.js, rendered via t(member.role)).
+  // Only live entries — the commented-out example is skipped.
+  const team = fs.readFileSync('src/data/whatsappTeam.js', 'utf8').split(/\r?\n/).filter(l => !/^\s*\/\//.test(l)).join('\n')
+  for (const m of team.matchAll(/\brole\s*:\s*(['"])((?:\\.|(?!\1).)*)\1/g)) add(m[2].replace(/\\(['"\\])/g, '$1'), 'whatsappTeam.js')
+
   // PartnerHub section headings come from JSON
-  for (const sec of JSON.parse(fs.readFileSync('src/data/partnerData.json', 'utf8'))) {
-    if (sec.title) add(sec.title, 'partnerData.json')
-    if (sec.tag) add(sec.tag, 'partnerData.json')
+  for (const sec of JSON.parse(fs.readFileSync('public/partner-data/partners.json', 'utf8'))) {
+    if (sec.title) add(sec.title, 'partners.json')
+    if (sec.tag) add(sec.tag, 'partners.json')
   }
   return keys
 }

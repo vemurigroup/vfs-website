@@ -25,3 +25,9 @@ dist-ssr
 
 # Deploy packages
 site-*.zip
+
+# Partner Hub login hash — local only (the repo is public); goes to the server inside dist/
+public/partner-data/credentials.json
+# Partner Hub data — local only (the repo is a public fork that cannot be made
+# private); goes to the server inside dist/. Keep your own backup of this file.
+public/partner-data/partners.json

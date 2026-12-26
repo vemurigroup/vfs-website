@@ -1,6 +1,5 @@
-import React, { useCallback, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from './languages'
-import { translations } from './translations'
 import { LanguageContext } from './context'
 
 const STORAGE_KEY = 'vfs-language'
@@ -14,8 +13,24 @@ function readStoredLanguage() {
   }
 }
 
+// The dictionaries (~400 KB for all five languages) are only needed when a
+// visitor picks a non-English language, so they load on demand as their own
+// chunk instead of riding along in every visitor's main bundle. Started as
+// early as possible when a non-English language is already saved.
+let dictionariesPromise = null
+const loadDictionaries = () => (dictionariesPromise ??= import('./translations').then(m => m.translations))
+if (readStoredLanguage() !== DEFAULT_LANGUAGE) loadDictionaries()
+
 export function LanguageProvider({ children }) {
   const [lang, setLangState] = useState(readStoredLanguage)
+  const [dictionaries, setDictionaries] = useState(null)
+
+  useEffect(() => {
+    if (lang === DEFAULT_LANGUAGE || dictionaries) return
+    let active = true
+    loadDictionaries().then((d) => { if (active) setDictionaries(d) }).catch(() => { /* stay in English */ })
+    return () => { active = false }
+  }, [lang, dictionaries])
 
   const setLang = useCallback((next) => {
     if (!SUPPORTED_LANGUAGES[next]) return
@@ -24,13 +39,14 @@ export function LanguageProvider({ children }) {
   }, [])
 
   // t(text) always fails open: an untranslated string, an unsupported
-  // language, or a key missing from that language's dictionary all
-  // just return the original English text, never a blank or a broken
-  // key — same contract as vfsoffice's inc/i18n.php t().
+  // language, a key missing from that language's dictionary, or the
+  // dictionaries still loading all just return the original English text,
+  // never a blank or a broken key — same contract as vfsoffice's
+  // inc/i18n.php t().
   const t = useCallback((text) => {
-    if (lang === DEFAULT_LANGUAGE) return text
-    return translations[lang]?.[text] ?? text
-  }, [lang])
+    if (lang === DEFAULT_LANGUAGE || !dictionaries) return text
+    return dictionaries[lang]?.[text] ?? text
+  }, [lang, dictionaries])
 
   const value = useMemo(() => ({ lang, setLang, t, languages: SUPPORTED_LANGUAGES }), [lang, setLang, t])
 

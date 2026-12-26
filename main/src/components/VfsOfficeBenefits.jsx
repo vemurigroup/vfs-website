@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircle, Shield, Monitor, FileSpreadsheet, Calculator, Briefcase, ChevronRight, BarChart, Search, Building2, ChevronDown, Check, Minus } from 'lucide-react'
 import { useLanguage } from '../i18n/useLanguage'
+import { HIDE_PREMIUM } from '../config'
 
 export default function VfsOfficeBenefits({ onNavigateHome }) {
   const { t } = useLanguage()
@@ -48,14 +49,16 @@ export default function VfsOfficeBenefits({ onNavigateHome }) {
     { category: "Support & admin", items: ["Feedback & Testimonials", "Support Tickets", "Approvals", "Feedback Dashboard", "Mail Campaigns", "Error & Issue Monitor"] }
   ]
 
-  const faqs = [
-    { q: "What happens when my 30-day trial ends?", a: "Nothing breaks and nothing is deleted. Your account simply drops back to the free Basic plan automatically — upgrade again whenever you're ready, at any time." },
+  const allFaqs = [
+    { q: "How much does it cost?", a: "Nothing — every feature is free for every account. No card, no plans, no payment.", freeOnly: true },
+    { q: "What happens when my 30-day trial ends?", premium: true, a: "Nothing breaks and nothing is deleted. Your account simply drops back to the free Basic plan automatically — upgrade again whenever you're ready, at any time." },
     { q: "Is my commission data safe?", a: "PDF signing and Excel mapping happen entirely inside your own browser — those files are never uploaded to any server, even temporarily, during processing." },
     { q: "Do I need to know Excel or GST rules?", a: "No. The GST & Commission Invoicing workflow is a guided, numbered checklist — it tells you what to do at each step, not the other way around." },
-    { q: "Can I change plans later?", a: "Yes, any time, from your own account — upgrade, downgrade, or cancel. There's no separate request or approval needed." },
-    { q: "How do I pay?", a: "By UPI (scan and enter your reference number) or by card/netbanking where available. A free plan needs no payment step at all." },
+    { q: "Can I change plans later?", premium: true, a: "Yes, any time, from your own account — upgrade, downgrade, or cancel. There's no separate request or approval needed." },
+    { q: "How do I pay?", premium: true, a: "By UPI (scan and enter your reference number) or by card/netbanking where available. A free plan needs no payment step at all." },
     { q: "What if I get stuck?", a: "Built-in Search covers documentation and FAQs instantly, and every plan includes access to Support Tickets for anything Search can't answer." }
   ]
+  const faqs = allFaqs.filter((f) => (HIDE_PREMIUM ? !f.premium : !f.freeOnly))
 
   const [openFaq, setOpenFaq] = useState(null)
 
@@ -99,7 +102,7 @@ export default function VfsOfficeBenefits({ onNavigateHome }) {
               rel="noopener noreferrer"
               className="px-8 py-4 bg-yellow-500 text-slate-900 font-bold rounded-xl hover:bg-yellow-400 transition-colors w-full sm:w-auto"
             >
-              {t('Try Free — Get Started on Basic')}
+              {t(HIDE_PREMIUM ? 'Create Your Free Account' : 'Try Free — Get Started on Basic')}
             </a>
             <a
               href="https://vfsoffice.vemurigroup.in/"
@@ -115,7 +118,7 @@ export default function VfsOfficeBenefits({ onNavigateHome }) {
 
       {/* Free Strip */}
       <div className="bg-yellow-500 text-slate-900 text-center py-3 font-bold text-sm sm:text-base">
-        ✓ {t('Basic plan is FREE forever — no card needed')}
+        ✓ {t(HIDE_PREMIUM ? 'Every feature is FREE — no card, no plans, no payment' : 'Basic plan is FREE forever — no card needed')}
       </div>
 
       {/* Stats */}
@@ -126,8 +129,8 @@ export default function VfsOfficeBenefits({ onNavigateHome }) {
             <div className="text-gray-500 font-medium">{t('tools, 1 login')}</div>
           </div>
           <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center">
-            <div className="text-4xl font-black text-primary-600 mb-2">30 {t('days')}</div>
-            <div className="text-gray-500 font-medium">{t('full trial free')}</div>
+            <div className="text-4xl font-black text-primary-600 mb-2">{HIDE_PREMIUM ? '100%' : <>30 {t('days')}</>}</div>
+            <div className="text-gray-500 font-medium">{t(HIDE_PREMIUM ? 'free, every feature' : 'full trial free')}</div>
           </div>
           <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center">
             <div className="text-4xl font-black text-primary-600 mb-2">~90%</div>
@@ -213,7 +216,7 @@ export default function VfsOfficeBenefits({ onNavigateHome }) {
                 <ul className="space-y-3">
                   <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-teal-500 flex-shrink-0 mt-0.5" /> <span className="text-gray-700">{t('One flag switches your own branding on or off')}</span></li>
                   <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-teal-500 flex-shrink-0 mt-0.5" /> <span className="text-gray-700">{t('Perfect for sub-distributors and franchisees')}</span></li>
-                  <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-teal-500 flex-shrink-0 mt-0.5" /> <span className="text-gray-700">{t('Bundled at no extra cost into the Enterprise plan')}</span></li>
+                  <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-teal-500 flex-shrink-0 mt-0.5" /> <span className="text-gray-700">{t(HIDE_PREMIUM ? 'Included free for everyone' : 'Bundled at no extra cost into the Enterprise plan')}</span></li>
                 </ul>
               </div>
               <div className="flex-1 w-full bg-white rounded-3xl shadow-xl border border-gray-100 p-8 flex items-center justify-center">
@@ -240,7 +243,7 @@ export default function VfsOfficeBenefits({ onNavigateHome }) {
                 <ul className="space-y-3">
                   <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-teal-500 flex-shrink-0 mt-0.5" /> <span className="text-gray-700">{t('Turns a client meeting into a professional, printed take-away')}</span></li>
                   <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-teal-500 flex-shrink-0 mt-0.5" /> <span className="text-gray-700">{t('Dedicated NPS calculator covers allocation & annuity breakdowns')}</span></li>
-                  <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-teal-500 flex-shrink-0 mt-0.5" /> <span className="text-gray-700">{t('Included free on every plan, from Basic upward')}</span></li>
+                  <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-teal-500 flex-shrink-0 mt-0.5" /> <span className="text-gray-700">{t(HIDE_PREMIUM ? 'Included free for everyone' : 'Included free on every plan, from Basic upward')}</span></li>
                 </ul>
               </div>
               <div className="flex-1 w-full bg-white rounded-3xl shadow-xl border border-gray-100 p-8">
@@ -264,7 +267,7 @@ export default function VfsOfficeBenefits({ onNavigateHome }) {
                   <BarChart className="w-8 h-8 text-primary-600" />
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">{t('Reports Center')}</h3>
-                <p className="text-gray-600 mb-6 leading-relaxed">{t('See the whole business without asking anyone for a spreadsheet. Subscription activity, payments, module usage, support performance — pulled straight from what the app has recorded.')}</p>
+                <p className="text-gray-600 mb-6 leading-relaxed">{t(HIDE_PREMIUM ? 'See the whole business without asking anyone for a spreadsheet. Module usage and support performance — pulled straight from what the app has recorded.' : 'See the whole business without asking anyone for a spreadsheet. Subscription activity, payments, module usage, support performance — pulled straight from what the app has recorded.')}</p>
                 <ul className="space-y-3">
                   <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-teal-500 flex-shrink-0 mt-0.5" /> <span className="text-gray-700">{t('Answers "what happened this month" in one screen')}</span></li>
                   <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-teal-500 flex-shrink-0 mt-0.5" /> <span className="text-gray-700">{t('Support performance includes CSAT and ticket resolution time')}</span></li>
@@ -298,7 +301,7 @@ export default function VfsOfficeBenefits({ onNavigateHome }) {
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">{t('Search')}</h3>
                 <p className="text-gray-600 mb-6 leading-relaxed">{t('One box that searches the whole app at once. Type a question and get results from modules, documentation, workflows, AMCs, FAQs, and reports — instead of hunting through menus.')}</p>
                 <ul className="space-y-3">
-                  <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-teal-500 flex-shrink-0 mt-0.5" /> <span className="text-gray-700">{t('Works instantly, no setup, included on every plan')}</span></li>
+                  <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-teal-500 flex-shrink-0 mt-0.5" /> <span className="text-gray-700">{t(HIDE_PREMIUM ? 'Works instantly, no setup, free for everyone' : 'Works instantly, no setup, included on every plan')}</span></li>
                   <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-teal-500 flex-shrink-0 mt-0.5" /> <span className="text-gray-700">{t('Can optionally answer in natural language once AI is enabled')}</span></li>
                 </ul>
               </div>
@@ -381,7 +384,8 @@ export default function VfsOfficeBenefits({ onNavigateHome }) {
         </div>
       </section>
 
-      {/* Pricing & Comparison */}
+      {/* Pricing & Comparison — hidden while HIDE_PREMIUM (src/config.js) */}
+      {!HIDE_PREMIUM && (
       <section className="py-20 bg-slate-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
@@ -500,12 +504,13 @@ export default function VfsOfficeBenefits({ onNavigateHome }) {
               rel="noopener noreferrer"
               className="inline-flex px-8 py-4 bg-yellow-500 text-slate-900 font-bold rounded-xl hover:bg-yellow-400 transition-colors"
             >
-              {t('Try Free — Get Started on Basic')}
+              {t(HIDE_PREMIUM ? 'Create Your Free Account' : 'Try Free — Get Started on Basic')}
             </a>
             <p className="mt-4 text-slate-400 text-sm">{t('Instant account, no approval wait. Every new account gets 30 days of every feature unlocked, free.')}</p>
           </div>
         </div>
       </section>
+      )}
 
       {/* FAQs */}
       <section className="py-20 bg-gray-50">

@@ -2,6 +2,61 @@
 
 All notable changes to the Vemuri Financial Services website will be documented in this file.
 
+## [1.9.0] - 2026-12-26
+
+### Added
+- **Private Equity** in Solutions and Services ("Private Markets"): high risk, illiquid, not mutual fund products, VFS acts as a referral partner; "Connect with us for details" goes to WhatsApp, phone or the call-back form. Also a chat-assistant topic (pre-IPO / unlisted / private equity questions), with more "best/which …" phrasings routed to the no-advice answer.
+- **Partner Hub → Private Equity → Vriddhi Money** (RM contact, website vriddhimoney.com). The RM mobile is masked (e.g. "+91 9•••• ••210") until **View** is pressed. Partner details live only in the local, git-ignored `partners.json`. "Private Equity" added to the Partner Hub menu.
+- **Partner Hub login (server-side)**: partner data moved out of the website bundle (`src/data/partnerData.json` → `public/partner-data/partners.json`, a folder whose `.htaccess` refuses all direct requests). The page now shows a login card; `public/api/partner-hub.php` checks the username and password against a salted **PBKDF2-SHA256** hash (310,000 iterations) in `partner-data/credentials.json` and only then returns the data (wrong logins get 401 after a delay). Data is held in memory only; "Log out" clears it. Set or change the login with `npm run partner-password -- <username> <password>`; `credentials.json` is git-ignored (the repo is public). Requires PHP on the host (GoDaddy shared hosting has it). Vite's dev/preview servers emulate the endpoint (`vite.config.js`) so local testing matches production.
+- E2E: Partner Hub security (login required; data, hash and `.htaccess` refused directly; wrong password rejected; no partner data in any JS bundle) and Vriddhi masking/View/Log out — 33 scenarios. Logged-in tests read `PARTNER_USER` / `PARTNER_PASS` from the environment (never stored in the repo) and are reported as SKIP without them.
+
+### Fixed
+- E2E runner left its preview server running on Windows (only the `cmd` wrapper was killed); with Vite 8.4's one-preview-per-project lock this blocked later runs. It now stops whatever listens on its port, and refuses to start if the port is already taken.
+
+## [1.8.0] - 2026-12-26
+
+### Added
+- **SIF page videos** ("Watch and learn about SIFs", after About, with a "Videos" jump link): three third-party explainers, quick to in-depth — a 1-minute intro (bekifaayati), how SIFs work and their seven strategy types (ICICI Direct, 6 min) and an in-depth webinar comparing SIFs with mutual funds, PMS and AIFs (International College of Financial Planning, 68 min). Headings are our own neutral wording; each card shows source and length; a disclaimer says the videos are third-party, for education only, and not a recommendation.
+- **Selection**: every video checked on YouTube (exists, embeddable). Excluded: "should you invest?" opinions, product reviews with return claims ("profit in bull, bear & sideways markets"), product-launch news, other distributors' channels, comparative thumbnails ("Smarter than mutual funds?"), and videos or thumbnails carrying AMC names/logos (AMFI Code of Conduct 4(b), 4(k)) — including an otherwise good Value Research roundtable whose thumbnail shows sponsoring SIF brands.
+- **Lite embed**: each card shows only a thumbnail until play; the player then loads from `youtube-nocookie.com` — no YouTube scripts or cookies for visitors who don't watch, and no effect on page speed. CSP updated in `public/.htaccess` and `vercel.json` (`img-src https://i.ytimg.com`, `frame-src https://www.youtube-nocookie.com`).
+- E2E: video cards, lazy thumbnails actually load, no player before play, privacy-enhanced player after play; the CSP test now plays a video (31 scenarios). Translated (13 strings × 5 languages).
+
+## [1.7.0] - 2026-12-26
+
+### Added
+- **VFS Assistant chatbot** ("Ask us", bottom-left): a rule-based chat that covers every service on the site — 13 topics (Mutual Funds & SIP, SIF, Insurance, NPS & Retirement, Loans, Bonds/FD/Gold & Silver, Global Investing, Goal-based Investing, KYC & EPF Help, Calculators, MyFamilyRecords, VFS Office, Contact) plus common questions (advice, guarantees, charges, ARN, greetings). Topic buttons or typed questions; answers carry action buttons that open site sections, partner portals, WhatsApp (to the first person in `whatsappTeam.js`) or the call-back form.
+- **Compliance built in**: "which fund is best / recommend / should I buy" questions always get the no-advice answer (compliance intents outrank service topics); header says "information only, not investment advice"; SEBI risk line under the input; charges answer carries the Regular Plan disclosure.
+- Runs entirely in the browser — no AI service, API key, server or data collection. The chat window and knowledge base (`src/data/chatbotKnowledge.js`) load only when opened (~5 KB gzipped). Fully translated (37 strings × 5 languages). Guide: [`docs/CHAT-ASSISTANT.md`](docs/CHAT-ASSISTANT.md).
+- `npm run test:i18n` now also checks the knowledge base and sentence constants in components; 4 new E2E scenarios (topics present, chip → answer → navigation, no-advice/guarantee/fallback answers, Hindi) — 30 in total.
+
+## [1.6.0] - 2026-12-26
+
+### Security
+- **Partner Hub credentials removed**: the hub is public (no login), so 14 login usernames / IDs / hints (MFU, NJ, AssetPlus, AxisMax, PB Partners, Star NPS, …) were removed from `partnerData.json`, and the default client password in the welcome template now reads "shared with you separately — please change it at first login". Same scrub in the archived `pv0/` and `pv1/` partner pages (on GitHub). `imdasu@gmail.com` replaced with `vemurifin@gmail.com`.
+- **Dependencies**: `xlsx` 0.18.5 (high-severity, no npm fix) → 0.20.3 from SheetJS's official CDN; `npm audit fix` for Vite (critical, dev server) and two build helpers. `npm audit`: 0 vulnerabilities.
+- **No third-party scripts at runtime**: the GST Helper's pdf.js worker was loaded from cdnjs; now bundled and served from our own origin (`isEvalSupported: false`).
+- **Security headers** in `public/.htaccess` (and `vercel.json`): HSTS, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and a Content-Security-Policy allowing only what the site uses (own scripts, the contact form's Google Apps Script endpoint, the Google Maps embed). Dotfiles and source maps return 403; directory listing off.
+- MyFamilyRecords links `http://` → `https://`.
+
+### Performance
+- **Logo**: header used a 1254×1254, 945 KB PNG shown at ≤96 px — now a 192×192, 27 KB copy (`vemurifinance_logo-192.png`) with width/height set (no layout shift).
+- **Translations load on demand**: the five dictionaries (~180 KB gzipped) were in every visitor's main bundle; now a separate chunk loaded only when a non-English language is chosen. Main bundle 1,212 KB → 474 KB (316 → 139 KB gzipped).
+- **Caching fix**: the live server cached `index.html` for 30 days, so visitors could see an old version for a month after an upload. Now `index.html` is revalidated on every visit and hashed `assets/` are cached for a year (`immutable`); compression enabled for text files.
+
+### Changed
+- **VFS Office free launch** (`HIDE_PREMIUM` in `src/config.js`, on): pricing section, plan/trial wording and paid-plan FAQs hidden; free wording shown instead; footer link "VFS Office Benefits". Plan data is untouched — set `HIDE_PREMIUM = false` and rebuild to bring paid plans back. Reports Center text no longer mentions subscriptions/payments while free. All free-launch wording translated (9 strings).
+- `npm run test:i18n` now checks both sides of conditional wording (`t(FLAG ? 'a' : 'b')`) — this found the 9 untranslated free-launch strings.
+
+### Added
+- E2E: GST Helper loads with no CDN requests; VFS Office page shows no plans/prices/trial wording; no Content-Security-Policy violations on any page; Partner Hub shows no credentials — 26 scenarios, passing on Vite preview and on Apache with the production `.htaccess`.
+
+## [1.5.0] - 2026-12-25
+
+### Added
+- **WhatsApp team panel**: the floating WhatsApp button now opens a panel listing who to chat with — topic, name, photo (or initials) and an availability dot ("Available now" within working hours, India time; otherwise "Away · replies next working day"). Choosing a person opens the existing enquiry form, now addressed to them, and sends to **their** WhatsApp number. Escape or the button (now an ✕) closes it.
+- **Team list** in `src/data/whatsappTeam.js` — one person today (all topics, +91 98862 91668); add employees by adding entries. Guide: [`docs/WHATSAPP-TEAM.md`](docs/WHATSAPP-TEAM.md) (fields, photos in `public/team/`, topic translations, AMFI/NISM-EUIN and consent notes).
+- `npm run test:i18n` now also checks team topics; E2E covers the panel (reads the team list, so editing it doesn't break tests) — 23 scenarios.
+
 ## [1.4.1] - 2026-12-25
 
 AMFI wording review against the AMFI Master Circular for MFDs (Jan 2026), Code of Conduct ch. 7.
