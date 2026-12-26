@@ -18,6 +18,7 @@ import {
   BarChart3,
   Vault,
   Building2,
+  Store,
   Layers,
   ArrowRight
 } from 'lucide-react'
@@ -65,7 +66,8 @@ const services = [
       { text: 'Volt Money', url: 'https://voltmoney.in/check-loan-eligibility-against-mutual-funds?ref=UMLIMC', type: 'web' },
       { text: 'Quicklend', url: 'https://www.quicklend.in?ref_code=NIABFETK', type: 'web' },
       { text: 'Yenmo', url: 'https://vemurifin.loanonline.cc/', type: 'web' },
-      { text: 'NJ Capital', url: 'https://www.njcapital.in/partner/customer/login', type: 'web' }
+      { text: 'NJ Capital', url: 'https://www.njcapital.in/partner/customer/login', type: 'web' },
+      { text: 'Lark FinServ', url: 'https://loans.larkfinserv.com/?ref=1283638c-6c6d-41dc-a534-6d570316da1f', type: 'web' }
     ]
   },
   {
@@ -97,6 +99,17 @@ const services = [
     links: [
       { text: 'Get a Quote', url: 'tel:+919886291668', type: 'phone' },
       { text: 'Eligibility Check', url: 'https://frm.finfinity.co.in/?utm_campaign=302882', type: 'web' }
+    ]
+  },
+  {
+    badge: 'Business Loans',
+    title: 'SME Loans',
+    description: 'Working-capital and growth financing for small and medium businesses through our lending partner. The lender decides approval, rate and terms — we act as a referral partner.',
+    icon: Store,
+    color: 'bg-orange-600',
+    links: [
+      { text: 'Eligibility Check', url: 'https://lark.partners.recur.club/?inviteCode=imdasu-1798306260083', type: 'web' },
+      { text: 'Connect', url: 'tel:+919886291668', type: 'phone' }
     ]
   },
   {

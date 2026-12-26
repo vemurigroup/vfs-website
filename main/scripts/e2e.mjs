@@ -142,6 +142,14 @@ await test('Home renders all sections', async () => {
   for (const id of ['solutions', 'services', 'compare', 'sip', 'faq', 'kyc', 'compliance', 'contact']) assert(await ev(`!!document.getElementById('${id}')`), 'missing #' + id)
 })
 
+await test('Services: SME Loans card and Lark FinServ on Loan Against Mutual Funds', async () => {
+  await go('/')
+  const svc = await ev(`document.getElementById('services').innerText`)
+  assert(/SME Loans/i.test(svc) && /Business Loans/i.test(svc), 'SME Loans card') // badge is CSS-uppercased in innerText
+  assert(await ev(`!!document.querySelector('#services a[href="https://lark.partners.recur.club/?inviteCode=imdasu-1798306260083"]')`), 'SME invite link')
+  assert(await ev(`!!document.querySelector('#services a[href="https://loans.larkfinserv.com/?ref=1283638c-6c6d-41dc-a534-6d570316da1f"]')`), 'Lark FinServ LAMF link')
+})
+
 await test('SIF appears in Solutions, Services and Compare table', async () => {
   const sol = await ev(`document.getElementById('solutions').innerText`)
   assert(sol.includes('Specialized Investment Funds (SIF)') && sol.includes('More about SIF'), 'Solutions SIF card')
@@ -286,9 +294,13 @@ await test('Partner Hub: Varicash, Star NPS, 59 AMFI AMCs, no defunct AMCs', asy
   await partnerLogin()
   const t = await text()
   assert(t.includes('Varicash') && t.includes('Star NPS'), 'new cards')
-  // Security: the hub is public — no login usernames, IDs, hints or passwords.
-  const leaks = t.match(/Username\s*:|Username hints|Login\s*:\s*\w|Welcome@123|POP27|BRGHV302882|31453E|IFA00000649/g)
-  assert(!leaks, 'credentials shown: ' + [...new Set(leaks || [])].join(', '))
+  // The hub is behind a server-side login, so partner usernames may be shown to
+  // logged-in team members — but never a password (the Partner Hub login's own,
+  // read from the environment, or the old revoked default). Never print it.
+  assert(![PARTNER_PASS, 'Welcome@123'].some(p => t.includes(p)), 'a password is shown on the Partner Hub page')
+  // Loans: Lark FinServ and SME Loans (Recur Club via Lark) with support contacts
+  assert(t.includes('Lark FinServ') && t.includes('SME Loans') && t.includes('help@larkfinserv.com'), 'Lark FinServ / SME Loans cards')
+  assert(await ev(`['https://sdk-partner.larkfinserv.com/', 'https://lark.partners.recur.club/login', 'mailto:help@larkfinserv.com'].every(h => document.querySelector('a[href="' + h + '"]'))`), 'Lark/Recur links')
   assert(await ev(`!!document.querySelector('a[href="https://app.partners.varicash.com/dashboard"]') && !!document.querySelector('a[href="https://www.starnps.com/"]')`), 'new links')
   for (const gone of ['IDBI Mutual Fund', 'IDFC FIRST Mutual Fund', 'JIO Mutual Fund']) assert(!t.includes(gone), 'still listed: ' + gone)
   for (const added of ['Abakkus Mutual Fund', 'Zerodha CASE Mutual Fund', 'The Wealth Company Mutual Fund', 'Jio BlackRock Mutual Fund']) assert(t.includes(added), 'missing: ' + added)

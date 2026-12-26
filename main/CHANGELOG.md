@@ -2,6 +2,14 @@
 
 All notable changes to the Vemuri Financial Services website will be documented in this file.
 
+## [1.10.0] - 2026-12-26
+
+### Added
+- **Services → SME Loans** ("Business Loans"): working-capital and growth financing through Recur Club via Lark (invite link), referral-partner wording; plus **Lark FinServ** on the Loan Against Mutual Funds card. Chat assistant's Loans topic now covers SME / MSME / business loans / working capital.
+- **Partner Hub → Loans**: **Lark FinServ** (partner dashboard, phone, WhatsApp, email support) and **SME Loans — Recur Club (via Lark)** (partner login, customer invite link, username, support contacts). Data lives in the local, git-ignored `partners.json`.
+- The SME partner login link uses `lark.partners.recur.club/login` — the address supplied (`lark.partner.recurclub.com`) currently has an expired TLS certificate.
+- E2E: SME Loans / Lark FinServ links on Services; Lark/Recur cards and links in the Partner Hub. The Partner Hub test now allows usernames (hub is behind the server login) but still fails if any password appears — 34 scenarios.
+
 ## [1.9.0] - 2026-12-26
 
 ### Added

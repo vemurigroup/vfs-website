@@ -888,7 +888,6 @@ export const translations = {
     'We help with term life insurance, health insurance (family floater and super top-up) and general insurance such as motor, home and travel, through our insurance partners. Insurance is the subject matter of solicitation.': 'हम अपने बीमा भागीदारों के माध्यम से टर्म लाइफ बीमा, स्वास्थ्य बीमा (फैमिली फ्लोटर और सुपर टॉप-अप) और मोटर, घर व यात्रा जैसे सामान्य बीमा में मदद करते हैं। बीमा आग्रह की विषय-वस्तु है।',
     'NPS & Retirement': 'NPS और सेवानिवृत्ति',
     'We help you open an NPS account, contribute, and switch fund managers, and help you work towards retirement using NPS together with mutual fund SIPs. NPS returns are market-linked and not guaranteed.': 'हम NPS खाता खोलने, योगदान करने और फंड मैनेजर बदलने में मदद करते हैं, और NPS के साथ म्यूचुअल फंड SIP के ज़रिए सेवानिवृत्ति की ओर बढ़ने में आपकी मदद करते हैं। NPS रिटर्न बाजार से जुड़े हैं और गारंटीकृत नहीं हैं।',
-    'Through our lending partners we can help with loans against mutual funds or shares (without selling your investments), home loans and personal loans. We act only as a referral partner — the bank or NBFC decides the loan, rate and terms.': 'अपने ऋण भागीदारों के माध्यम से हम म्यूचुअल फंड या शेयरों पर ऋण (निवेश बेचे बिना), गृह ऋण और व्यक्तिगत ऋण में मदद कर सकते हैं। हम केवल रेफरल पार्टनर हैं — ऋण, दर और शर्तें बैंक या NBFC तय करता है।',
     'Bonds, FD, Gold & Silver': 'बॉन्ड, FD, सोना और चांदी',
     'We can help you explore government, corporate and RBI bonds, fixed deposits, and digital gold and silver through our partners.': 'हम अपने भागीदारों के माध्यम से सरकारी, कॉर्पोरेट और RBI बॉन्ड, फिक्स्ड डिपॉज़िट, और डिजिटल सोना व चांदी देखने में मदद कर सकते हैं।',
     'For international exposure we can help you invest through GIFT City\'s IFSC route, and open a demat account for US stocks through our partner.': 'अंतरराष्ट्रीय निवेश के लिए हम GIFT City के IFSC मार्ग से निवेश करने और अपने भागीदार के माध्यम से US शेयरों के लिए डीमैट खाता खोलने में मदद कर सकते हैं।',
@@ -947,6 +946,12 @@ export const translations = {
     'You may lose some or all of your capital': 'आप अपनी कुछ या पूरी पूंजी खो सकते हैं',
     'We can connect you with private-market opportunities through our partner. These are not mutual fund products — they are high risk and illiquid, and we act as a referral partner. Talk to us for details.': 'हम अपने भागीदार के माध्यम से आपको निजी बाज़ार के अवसरों से जोड़ सकते हैं। ये म्यूचुअल फंड उत्पाद नहीं हैं — इनमें उच्च जोखिम और कम तरलता है, और हम रेफरल पार्टनर के रूप में कार्य करते हैं। विवरण के लिए हमसे बात करें।',
     'Private Equity • Equity Research • Model Portfolios': 'प्राइवेट इक्विटी • इक्विटी रिसर्च • मॉडल पोर्टफोलियो',
+
+    // SME loans + Lark FinServ
+    'Business Loans': 'व्यावसायिक ऋण',
+    'SME Loans': 'SME ऋण',
+    'Working-capital and growth financing for small and medium businesses through our lending partner. The lender decides approval, rate and terms — we act as a referral partner.': 'हमारे ऋण भागीदार के माध्यम से छोटे और मध्यम व्यवसायों के लिए कार्यशील पूंजी और विकास वित्त। स्वीकृति, दर और शर्तें ऋणदाता तय करता है — हम रेफरल पार्टनर के रूप में कार्य करते हैं।',
+    'Through our lending partners we can help with loans against mutual funds or shares (without selling your investments), home loans, personal loans and SME business loans. We act only as a referral partner — the bank or NBFC decides the loan, rate and terms.': 'अपने ऋण भागीदारों के माध्यम से हम म्यूचुअल फंड या शेयरों पर ऋण (निवेश बेचे बिना), गृह ऋण, व्यक्तिगत ऋण और SME व्यावसायिक ऋण में मदद कर सकते हैं। हम केवल रेफरल पार्टनर हैं — ऋण, दर और शर्तें बैंक या NBFC तय करता है।',
   },
 
   te: {
@@ -1823,7 +1828,6 @@ export const translations = {
     'We help with term life insurance, health insurance (family floater and super top-up) and general insurance such as motor, home and travel, through our insurance partners. Insurance is the subject matter of solicitation.': 'మా బీమా భాగస్వాముల ద్వారా టర్మ్ లైఫ్ బీమా, ఆరోగ్య బీమా (ఫ్యామిలీ ఫ్లోటర్ మరియు సూపర్ టాప్-అప్), మోటార్, ఇల్లు, ప్రయాణం వంటి సాధారణ బీమాలో మేము సహాయపడతాము. బీమా అనేది అభ్యర్థనకు సంబంధించిన విషయం.',
     'NPS & Retirement': 'NPS & పదవీ విరమణ',
     'We help you open an NPS account, contribute, and switch fund managers, and help you work towards retirement using NPS together with mutual fund SIPs. NPS returns are market-linked and not guaranteed.': 'NPS ఖాతా తెరవడానికి, జమ చేయడానికి, ఫండ్ మేనేజర్‌ను మార్చడానికి మేము సహాయపడతాము; NPSతో పాటు మ్యూచువల్ ఫండ్ SIPల ద్వారా పదవీ విరమణ వైపు సాగడానికి సహాయపడతాము. NPS రాబడులు మార్కెట్‌తో ముడిపడి ఉంటాయి, హామీ లేదు.',
-    'Through our lending partners we can help with loans against mutual funds or shares (without selling your investments), home loans and personal loans. We act only as a referral partner — the bank or NBFC decides the loan, rate and terms.': 'మా రుణ భాగస్వాముల ద్వారా మ్యూచువల్ ఫండ్‌లు లేదా షేర్లపై రుణాలు (పెట్టుబడులు అమ్మకుండా), గృహ రుణాలు, వ్యక్తిగత రుణాలలో సహాయపడగలము. మేము రెఫరల్ భాగస్వామి మాత్రమే — రుణం, రేటు, నిబంధనలను బ్యాంక్ లేదా NBFC నిర్ణయిస్తుంది.',
     'Bonds, FD, Gold & Silver': 'బాండ్లు, FD, బంగారం & వెండి',
     'We can help you explore government, corporate and RBI bonds, fixed deposits, and digital gold and silver through our partners.': 'మా భాగస్వాముల ద్వారా ప్రభుత్వ, కార్పొరేట్ మరియు RBI బాండ్లు, ఫిక్స్‌డ్ డిపాజిట్‌లు, డిజిటల్ బంగారం మరియు వెండిని అన్వేషించడంలో సహాయపడగలము.',
     'For international exposure we can help you invest through GIFT City\'s IFSC route, and open a demat account for US stocks through our partner.': 'అంతర్జాతీయ పెట్టుబడుల కోసం GIFT City IFSC మార్గం ద్వారా పెట్టుబడి పెట్టడంలో, మా భాగస్వామి ద్వారా US షేర్ల కోసం డీమ్యాట్ ఖాతా తెరవడంలో సహాయపడగలము.',
@@ -1882,6 +1886,12 @@ export const translations = {
     'You may lose some or all of your capital': 'మీరు మీ మూలధనంలో కొంత లేదా మొత్తం కోల్పోవచ్చు',
     'We can connect you with private-market opportunities through our partner. These are not mutual fund products — they are high risk and illiquid, and we act as a referral partner. Talk to us for details.': 'మా భాగస్వామి ద్వారా మిమ్మల్ని ప్రైవేట్ మార్కెట్ అవకాశాలతో అనుసంధానించగలము. ఇవి మ్యూచువల్ ఫండ్ ఉత్పత్తులు కావు — అధిక నష్టభయం, తక్కువ లిక్విడిటీ కలిగినవి; మేము రెఫరల్ భాగస్వామిగా వ్యవహరిస్తాము. వివరాల కోసం మాతో మాట్లాడండి.',
     'Private Equity • Equity Research • Model Portfolios': 'ప్రైవేట్ ఈక్విటీ • ఈక్విటీ రీసెర్చ్ • మోడల్ పోర్ట్‌ఫోలియోలు',
+
+    // SME loans + Lark FinServ
+    'Business Loans': 'వ్యాపార రుణాలు',
+    'SME Loans': 'SME రుణాలు',
+    'Working-capital and growth financing for small and medium businesses through our lending partner. The lender decides approval, rate and terms — we act as a referral partner.': 'మా రుణ భాగస్వామి ద్వారా చిన్న మరియు మధ్య తరహా వ్యాపారాలకు వర్కింగ్ క్యాపిటల్ మరియు వృద్ధి ఫైనాన్సింగ్. ఆమోదం, రేటు, నిబంధనలను రుణదాత నిర్ణయిస్తారు — మేము రెఫరల్ భాగస్వామిగా వ్యవహరిస్తాము.',
+    'Through our lending partners we can help with loans against mutual funds or shares (without selling your investments), home loans, personal loans and SME business loans. We act only as a referral partner — the bank or NBFC decides the loan, rate and terms.': 'మా రుణ భాగస్వాముల ద్వారా మ్యూచువల్ ఫండ్‌లు లేదా షేర్లపై రుణాలు (పెట్టుబడులు అమ్మకుండా), గృహ రుణాలు, వ్యక్తిగత రుణాలు మరియు SME వ్యాపార రుణాలలో సహాయపడగలము. మేము రెఫరల్ భాగస్వామి మాత్రమే — రుణం, రేటు, నిబంధనలను బ్యాంక్ లేదా NBFC నిర్ణయిస్తుంది.',
   },
 
   ta: {
@@ -2758,7 +2768,6 @@ export const translations = {
     'We help with term life insurance, health insurance (family floater and super top-up) and general insurance such as motor, home and travel, through our insurance partners. Insurance is the subject matter of solicitation.': 'எங்கள் காப்பீட்டுக் கூட்டாளர்கள் மூலம் டெர்ம் லைஃப் காப்பீடு, சுகாதாரக் காப்பீடு (ஃபேமிலி ஃப்ளோட்டர் மற்றும் சூப்பர் டாப்-அப்), மோட்டார், வீடு, பயணம் போன்ற பொதுக் காப்பீடுகளில் உதவுகிறோம். காப்பீடு என்பது கோரிக்கைக்கு உட்பட்ட விஷயம்.',
     'NPS & Retirement': 'NPS & ஓய்வூதியம்',
     'We help you open an NPS account, contribute, and switch fund managers, and help you work towards retirement using NPS together with mutual fund SIPs. NPS returns are market-linked and not guaranteed.': 'NPS கணக்கைத் திறக்க, பங்களிக்க, ஃபண்ட் மேனேஜரை மாற்ற உதவுகிறோம்; NPS உடன் மியூச்சுவல் ஃபண்ட் SIP-கள் மூலம் ஓய்வை நோக்கிச் செல்லவும் உதவுகிறோம். NPS வருமானம் சந்தையைச் சார்ந்தது, உத்தரவாதம் இல்லை.',
-    'Through our lending partners we can help with loans against mutual funds or shares (without selling your investments), home loans and personal loans. We act only as a referral partner — the bank or NBFC decides the loan, rate and terms.': 'எங்கள் கடன் கூட்டாளர்கள் மூலம் மியூச்சுவல் ஃபண்டுகள் அல்லது பங்குகளுக்கு எதிரான கடன்கள் (முதலீடுகளை விற்காமல்), வீட்டுக் கடன்கள், தனிநபர் கடன்களில் உதவலாம். நாங்கள் பரிந்துரைக் கூட்டாளர் மட்டுமே — கடன், வட்டி, விதிமுறைகளை வங்கி அல்லது NBFC முடிவு செய்யும்.',
     'Bonds, FD, Gold & Silver': 'பத்திரங்கள், FD, தங்கம் & வெள்ளி',
     'We can help you explore government, corporate and RBI bonds, fixed deposits, and digital gold and silver through our partners.': 'எங்கள் கூட்டாளர்கள் மூலம் அரசு, கார்ப்பரேட் மற்றும் RBI பத்திரங்கள், நிலை வைப்புகள், டிஜிட்டல் தங்கம் மற்றும் வெள்ளியை ஆராய உதவலாம்.',
     'For international exposure we can help you invest through GIFT City\'s IFSC route, and open a demat account for US stocks through our partner.': 'சர்வதேச முதலீட்டுக்கு GIFT City-யின் IFSC வழியில் முதலீடு செய்யவும், எங்கள் கூட்டாளர் மூலம் US பங்குகளுக்கான டீமேட் கணக்கைத் திறக்கவும் உதவலாம்.',
@@ -2817,6 +2826,12 @@ export const translations = {
     'You may lose some or all of your capital': 'உங்கள் மூலதனத்தில் சிலவற்றை அல்லது முழுவதையும் இழக்கலாம்',
     'We can connect you with private-market opportunities through our partner. These are not mutual fund products — they are high risk and illiquid, and we act as a referral partner. Talk to us for details.': 'எங்கள் கூட்டாளர் மூலம் உங்களைத் தனியார் சந்தை வாய்ப்புகளுடன் இணைக்க முடியும். இவை மியூச்சுவல் ஃபண்ட் தயாரிப்புகள் அல்ல — அதிக அபாயம், குறைந்த பணப்புழக்கம் கொண்டவை; நாங்கள் பரிந்துரைக் கூட்டாளராகச் செயல்படுகிறோம். விவரங்களுக்கு எங்களுடன் பேசுங்கள்.',
     'Private Equity • Equity Research • Model Portfolios': 'பிரைவேட் ஈக்விட்டி • ஈக்விட்டி ஆய்வு • மாதிரி போர்ட்ஃபோலியோக்கள்',
+
+    // SME loans + Lark FinServ
+    'Business Loans': 'வணிகக் கடன்கள்',
+    'SME Loans': 'SME கடன்கள்',
+    'Working-capital and growth financing for small and medium businesses through our lending partner. The lender decides approval, rate and terms — we act as a referral partner.': 'எங்கள் கடன் கூட்டாளர் மூலம் சிறு மற்றும் நடுத்தர வணிகங்களுக்கான நடைமுறை மூலதனம் மற்றும் வளர்ச்சி நிதி. ஒப்புதல், வட்டி, விதிமுறைகளைக் கடன் வழங்குநர் முடிவு செய்வார் — நாங்கள் பரிந்துரைக் கூட்டாளராகச் செயல்படுகிறோம்.',
+    'Through our lending partners we can help with loans against mutual funds or shares (without selling your investments), home loans, personal loans and SME business loans. We act only as a referral partner — the bank or NBFC decides the loan, rate and terms.': 'எங்கள் கடன் கூட்டாளர்கள் மூலம் மியூச்சுவல் ஃபண்டுகள் அல்லது பங்குகளுக்கு எதிரான கடன்கள் (முதலீடுகளை விற்காமல்), வீட்டுக் கடன்கள், தனிநபர் கடன்கள் மற்றும் SME வணிகக் கடன்களில் உதவலாம். நாங்கள் பரிந்துரைக் கூட்டாளர் மட்டுமே — கடன், வட்டி, விதிமுறைகளை வங்கி அல்லது NBFC முடிவு செய்யும்.',
   },
 
   kn: {
@@ -3693,7 +3708,6 @@ export const translations = {
     'We help with term life insurance, health insurance (family floater and super top-up) and general insurance such as motor, home and travel, through our insurance partners. Insurance is the subject matter of solicitation.': 'ನಮ್ಮ ವಿಮಾ ಪಾಲುದಾರರ ಮೂಲಕ ಟರ್ಮ್ ಲೈಫ್ ವಿಮೆ, ಆರೋಗ್ಯ ವಿಮೆ (ಫ್ಯಾಮಿಲಿ ಫ್ಲೋಟರ್ ಮತ್ತು ಸೂಪರ್ ಟಾಪ್-ಅಪ್) ಮತ್ತು ಮೋಟಾರ್, ಮನೆ, ಪ್ರಯಾಣದಂತಹ ಸಾಮಾನ್ಯ ವಿಮೆಯಲ್ಲಿ ಸಹಾಯ ಮಾಡುತ್ತೇವೆ. ವಿಮೆಯು ಮನವಿಯ ವಿಷಯವಾಗಿದೆ.',
     'NPS & Retirement': 'NPS & ನಿವೃತ್ತಿ',
     'We help you open an NPS account, contribute, and switch fund managers, and help you work towards retirement using NPS together with mutual fund SIPs. NPS returns are market-linked and not guaranteed.': 'NPS ಖಾತೆ ತೆರೆಯಲು, ಕೊಡುಗೆ ನೀಡಲು ಮತ್ತು ಫಂಡ್ ಮ್ಯಾನೇಜರ್ ಬದಲಾಯಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತೇವೆ; NPS ಜೊತೆಗೆ ಮ್ಯೂಚುಯಲ್ ಫಂಡ್ SIP ಮೂಲಕ ನಿವೃತ್ತಿಯತ್ತ ಸಾಗಲು ಸಹಾಯ ಮಾಡುತ್ತೇವೆ. NPS ಆದಾಯವು ಮಾರುಕಟ್ಟೆ ಆಧಾರಿತ, ಖಾತರಿ ಇಲ್ಲ.',
-    'Through our lending partners we can help with loans against mutual funds or shares (without selling your investments), home loans and personal loans. We act only as a referral partner — the bank or NBFC decides the loan, rate and terms.': 'ನಮ್ಮ ಸಾಲ ಪಾಲುದಾರರ ಮೂಲಕ ಮ್ಯೂಚುಯಲ್ ಫಂಡ್ ಅಥವಾ ಷೇರುಗಳ ಮೇಲಿನ ಸಾಲ (ಹೂಡಿಕೆ ಮಾರದೆ), ಗೃಹ ಸಾಲ ಮತ್ತು ವೈಯಕ್ತಿಕ ಸಾಲಗಳಲ್ಲಿ ಸಹಾಯ ಮಾಡಬಹುದು. ನಾವು ರೆಫರಲ್ ಪಾಲುದಾರರು ಮಾತ್ರ — ಸಾಲ, ದರ ಮತ್ತು ನಿಯಮಗಳನ್ನು ಬ್ಯಾಂಕ್ ಅಥವಾ NBFC ನಿರ್ಧರಿಸುತ್ತದೆ.',
     'Bonds, FD, Gold & Silver': 'ಬಾಂಡ್‌ಗಳು, FD, ಚಿನ್ನ & ಬೆಳ್ಳಿ',
     'We can help you explore government, corporate and RBI bonds, fixed deposits, and digital gold and silver through our partners.': 'ನಮ್ಮ ಪಾಲುದಾರರ ಮೂಲಕ ಸರ್ಕಾರಿ, ಕಾರ್ಪೊರೇಟ್ ಮತ್ತು RBI ಬಾಂಡ್‌ಗಳು, ಸ್ಥಿರ ಠೇವಣಿಗಳು, ಡಿಜಿಟಲ್ ಚಿನ್ನ ಮತ್ತು ಬೆಳ್ಳಿಯನ್ನು ಅನ್ವೇಷಿಸಲು ಸಹಾಯ ಮಾಡಬಹುದು.',
     'For international exposure we can help you invest through GIFT City\'s IFSC route, and open a demat account for US stocks through our partner.': 'ಅಂತರರಾಷ್ಟ್ರೀಯ ಹೂಡಿಕೆಗಾಗಿ GIFT City ಯ IFSC ಮಾರ್ಗದ ಮೂಲಕ ಹೂಡಿಕೆ ಮಾಡಲು ಮತ್ತು ನಮ್ಮ ಪಾಲುದಾರರ ಮೂಲಕ US ಷೇರುಗಳಿಗೆ ಡಿಮ್ಯಾಟ್ ಖಾತೆ ತೆರೆಯಲು ಸಹಾಯ ಮಾಡಬಹುದು.',
@@ -3752,6 +3766,12 @@ export const translations = {
     'You may lose some or all of your capital': 'ನಿಮ್ಮ ಬಂಡವಾಳದ ಸ್ವಲ್ಪ ಅಥವಾ ಸಂಪೂರ್ಣ ಭಾಗವನ್ನು ಕಳೆದುಕೊಳ್ಳಬಹುದು',
     'We can connect you with private-market opportunities through our partner. These are not mutual fund products — they are high risk and illiquid, and we act as a referral partner. Talk to us for details.': 'ನಮ್ಮ ಪಾಲುದಾರರ ಮೂಲಕ ನಿಮ್ಮನ್ನು ಖಾಸಗಿ ಮಾರುಕಟ್ಟೆ ಅವಕಾಶಗಳೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಬಹುದು. ಇವು ಮ್ಯೂಚುಯಲ್ ಫಂಡ್ ಉತ್ಪನ್ನಗಳಲ್ಲ — ಹೆಚ್ಚಿನ ಅಪಾಯ ಮತ್ತು ಕಡಿಮೆ ದ್ರವ್ಯತೆ ಹೊಂದಿವೆ; ನಾವು ರೆಫರಲ್ ಪಾಲುದಾರರಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತೇವೆ. ವಿವರಗಳಿಗಾಗಿ ನಮ್ಮೊಂದಿಗೆ ಮಾತನಾಡಿ.',
     'Private Equity • Equity Research • Model Portfolios': 'ಪ್ರೈವೇಟ್ ಈಕ್ವಿಟಿ • ಈಕ್ವಿಟಿ ಸಂಶೋಧನೆ • ಮಾದರಿ ಪೋರ್ಟ್‌ಫೋಲಿಯೊಗಳು',
+
+    // SME loans + Lark FinServ
+    'Business Loans': 'ವ್ಯಾಪಾರ ಸಾಲಗಳು',
+    'SME Loans': 'SME ಸಾಲಗಳು',
+    'Working-capital and growth financing for small and medium businesses through our lending partner. The lender decides approval, rate and terms — we act as a referral partner.': 'ನಮ್ಮ ಸಾಲ ಪಾಲುದಾರರ ಮೂಲಕ ಸಣ್ಣ ಮತ್ತು ಮಧ್ಯಮ ವ್ಯಾಪಾರಗಳಿಗೆ ದುಡಿಯುವ ಬಂಡವಾಳ ಮತ್ತು ಬೆಳವಣಿಗೆ ಹಣಕಾಸು. ಅನುಮೋದನೆ, ದರ ಮತ್ತು ನಿಯಮಗಳನ್ನು ಸಾಲದಾತರು ನಿರ್ಧರಿಸುತ್ತಾರೆ — ನಾವು ರೆಫರಲ್ ಪಾಲುದಾರರಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತೇವೆ.',
+    'Through our lending partners we can help with loans against mutual funds or shares (without selling your investments), home loans, personal loans and SME business loans. We act only as a referral partner — the bank or NBFC decides the loan, rate and terms.': 'ನಮ್ಮ ಸಾಲ ಪಾಲುದಾರರ ಮೂಲಕ ಮ್ಯೂಚುಯಲ್ ಫಂಡ್ ಅಥವಾ ಷೇರುಗಳ ಮೇಲಿನ ಸಾಲ (ಹೂಡಿಕೆ ಮಾರದೆ), ಗೃಹ ಸಾಲ, ವೈಯಕ್ತಿಕ ಸಾಲ ಮತ್ತು SME ವ್ಯಾಪಾರ ಸಾಲಗಳಲ್ಲಿ ಸಹಾಯ ಮಾಡಬಹುದು. ನಾವು ರೆಫರಲ್ ಪಾಲುದಾರರು ಮಾತ್ರ — ಸಾಲ, ದರ ಮತ್ತು ನಿಯಮಗಳನ್ನು ಬ್ಯಾಂಕ್ ಅಥವಾ NBFC ನಿರ್ಧರಿಸುತ್ತದೆ.',
   },
 
   ml: {
@@ -4628,7 +4648,6 @@ export const translations = {
     'We help with term life insurance, health insurance (family floater and super top-up) and general insurance such as motor, home and travel, through our insurance partners. Insurance is the subject matter of solicitation.': 'ഞങ്ങളുടെ ഇൻഷുറൻസ് പങ്കാളികൾ വഴി ടേം ലൈഫ് ഇൻഷുറൻസ്, ആരോഗ്യ ഇൻഷുറൻസ് (ഫാമിലി ഫ്ലോട്ടർ, സൂപ്പർ ടോപ്പ്-അപ്പ്), മോട്ടോർ, വീട്, യാത്ര തുടങ്ങിയ ജനറൽ ഇൻഷുറൻസ് എന്നിവയിൽ സഹായിക്കുന്നു. ഇൻഷുറൻസ് അഭ്യർത്ഥനയുടെ വിഷയമാണ്.',
     'NPS & Retirement': 'NPS & വിരമിക്കൽ',
     'We help you open an NPS account, contribute, and switch fund managers, and help you work towards retirement using NPS together with mutual fund SIPs. NPS returns are market-linked and not guaranteed.': 'NPS അക്കൗണ്ട് തുറക്കാനും തുക അടയ്ക്കാനും ഫണ്ട് മാനേജറെ മാറ്റാനും ഞങ്ങൾ സഹായിക്കുന്നു; NPS-നൊപ്പം മ്യൂച്വൽ ഫണ്ട് SIP-കൾ ഉപയോഗിച്ച് വിരമിക്കലിലേക്ക് നീങ്ങാനും സഹായിക്കുന്നു. NPS റിട്ടേണുകൾ വിപണിയുമായി ബന്ധപ്പെട്ടതാണ്, ഉറപ്പില്ല.',
-    'Through our lending partners we can help with loans against mutual funds or shares (without selling your investments), home loans and personal loans. We act only as a referral partner — the bank or NBFC decides the loan, rate and terms.': 'ഞങ്ങളുടെ വായ്പാ പങ്കാളികൾ വഴി മ്യൂച്വൽ ഫണ്ടുകൾക്കോ ഓഹരികൾക്കോ എതിരായ വായ്പകൾ (നിക്ഷേപം വിൽക്കാതെ), ഭവന വായ്പകൾ, വ്യക്തിഗത വായ്പകൾ എന്നിവയിൽ സഹായിക്കാം. ഞങ്ങൾ റഫറൽ പങ്കാളി മാത്രമാണ് — വായ്പ, നിരക്ക്, വ്യവസ്ഥകൾ ബാങ്ക് അല്ലെങ്കിൽ NBFC തീരുമാനിക്കുന്നു.',
     'Bonds, FD, Gold & Silver': 'ബോണ്ടുകൾ, FD, സ്വർണ്ണം & വെള്ളി',
     'We can help you explore government, corporate and RBI bonds, fixed deposits, and digital gold and silver through our partners.': 'ഞങ്ങളുടെ പങ്കാളികൾ വഴി സർക്കാർ, കോർപ്പറേറ്റ്, RBI ബോണ്ടുകൾ, സ്ഥിര നിക്ഷേപങ്ങൾ, ഡിജിറ്റൽ സ്വർണ്ണം, വെള്ളി എന്നിവ പരിചയപ്പെടാൻ സഹായിക്കാം.',
     'For international exposure we can help you invest through GIFT City\'s IFSC route, and open a demat account for US stocks through our partner.': 'അന്താരാഷ്ട്ര നിക്ഷേപത്തിന് GIFT City-യുടെ IFSC വഴി നിക്ഷേപിക്കാനും ഞങ്ങളുടെ പങ്കാളി വഴി US ഓഹരികൾക്കായി ഡീമാറ്റ് അക്കൗണ്ട് തുറക്കാനും സഹായിക്കാം.',
@@ -4687,5 +4706,11 @@ export const translations = {
     'You may lose some or all of your capital': 'നിങ്ങളുടെ മൂലധനത്തിന്റെ ഒരു ഭാഗമോ മുഴുവനുമോ നഷ്ടപ്പെട്ടേക്കാം',
     'We can connect you with private-market opportunities through our partner. These are not mutual fund products — they are high risk and illiquid, and we act as a referral partner. Talk to us for details.': 'ഞങ്ങളുടെ പങ്കാളി വഴി നിങ്ങളെ സ്വകാര്യ വിപണി അവസരങ്ങളുമായി ബന്ധിപ്പിക്കാം. ഇവ മ്യൂച്വൽ ഫണ്ട് ഉൽപ്പന്നങ്ങളല്ല — ഉയർന്ന റിസ്കും കുറഞ്ഞ ലിക്വിഡിറ്റിയും ഉള്ളവയാണ്; ഞങ്ങൾ റഫറൽ പങ്കാളിയായി പ്രവർത്തിക്കുന്നു. വിശദാംശങ്ങൾക്ക് ഞങ്ങളോട് സംസാരിക്കൂ.',
     'Private Equity • Equity Research • Model Portfolios': 'പ്രൈവറ്റ് ഇക്വിറ്റി • ഇക്വിറ്റി റിസർച്ച് • മോഡൽ പോർട്ട്‌ഫോളിയോകൾ',
+
+    // SME loans + Lark FinServ
+    'Business Loans': 'ബിസിനസ് വായ്പകൾ',
+    'SME Loans': 'SME വായ്പകൾ',
+    'Working-capital and growth financing for small and medium businesses through our lending partner. The lender decides approval, rate and terms — we act as a referral partner.': 'ഞങ്ങളുടെ വായ്പാ പങ്കാളി വഴി ചെറുകിട, ഇടത്തരം ബിസിനസുകൾക്ക് പ്രവർത്തന മൂലധനവും വളർച്ചാ ധനസഹായവും. അംഗീകാരം, നിരക്ക്, വ്യവസ്ഥകൾ എന്നിവ വായ്പാദാതാവ് തീരുമാനിക്കുന്നു — ഞങ്ങൾ റഫറൽ പങ്കാളിയായി പ്രവർത്തിക്കുന്നു.',
+    'Through our lending partners we can help with loans against mutual funds or shares (without selling your investments), home loans, personal loans and SME business loans. We act only as a referral partner — the bank or NBFC decides the loan, rate and terms.': 'ഞങ്ങളുടെ വായ്പാ പങ്കാളികൾ വഴി മ്യൂച്വൽ ഫണ്ടുകൾക്കോ ഓഹരികൾക്കോ എതിരായ വായ്പകൾ (നിക്ഷേപം വിൽക്കാതെ), ഭവന വായ്പകൾ, വ്യക്തിഗത വായ്പകൾ, SME ബിസിനസ് വായ്പകൾ എന്നിവയിൽ സഹായിക്കാം. ഞങ്ങൾ റഫറൽ പങ്കാളി മാത്രമാണ് — വായ്പ, നിരക്ക്, വ്യവസ്ഥകൾ ബാങ്ക് അല്ലെങ്കിൽ NBFC തീരുമാനിക്കുന്നു.',
   },
 }

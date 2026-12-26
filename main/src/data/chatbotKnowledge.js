@@ -64,8 +64,8 @@ export const TOPICS = [
   {
     id: 'loans',
     label: 'Loans',
-    keywords: ['loan', 'borrow', 'lamf', 'pledge', 'against mutual', 'against shares', 'home loan', 'housing', 'personal loan', 'emi', 'credit'],
-    answer: "Through our lending partners we can help with loans against mutual funds or shares (without selling your investments), home loans and personal loans. We act only as a referral partner — the bank or NBFC decides the loan, rate and terms.",
+    keywords: ['loan', 'borrow', 'lamf', 'pledge', 'against mutual', 'against shares', 'home loan', 'housing', 'personal loan', 'emi', 'credit', 'sme', 'msme', 'business loan', 'working capital', 'funding'],
+    answer: "Through our lending partners we can help with loans against mutual funds or shares (without selling your investments), home loans, personal loans and SME business loans. We act only as a referral partner — the bank or NBFC decides the loan, rate and terms.",
     actions: [
       { type: 'section', label: 'Services', target: 'services' },
       { type: 'whatsapp', label: 'Talk to us', target: 'Loans' },

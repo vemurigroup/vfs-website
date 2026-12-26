@@ -88,7 +88,7 @@ export function extract() {
 // Brand/product names (shown as-is in every language) and strings that only
 // appear in commented-out code.
 const SKIP = new Set([
-  'Volt Money', 'Quicklend', 'Yenmo', 'NJ Capital', 'Mirae Asset',
+  'Volt Money', 'Quicklend', 'Yenmo', 'NJ Capital', 'Mirae Asset', 'Lark FinServ',
   'SIF India', 'MeraSIF', 'SIF360', 'SIFcase', 'AMFI SIF Factsheets', 'AMFI SIF Online Centre',
   'Mutual Fund Returns', 'PPF Calculator', 'EPF Calculator', 'RD Calculator', 'EMI Calculator', 'NPS Calculator', 'Income Tax Calculator',
   'Check projected returns for lumpsum or SIP in mutual funds.', 'Estimate Public Provident Fund maturity with 15-year lock-in.',

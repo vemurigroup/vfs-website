@@ -17,7 +17,7 @@ This runs, in order, and stops at the first failure:
 | 1. Lint | `npm run lint` | oxlint over the codebase — must report no warnings |
 | 2. Translations | `npm run test:i18n` | Every string passed to `t()` exists in all 5 languages, and no language's text contains another Indian script |
 | 3. Build | `npm run build` | Production bundle in `dist/` (includes `.htaccess`, `sitemap.xml`) |
-| 4. Browser E2E | `npm run test:e2e` | 33 scenarios in headless Chrome/Edge against `dist/` (below) |
+| 4. Browser E2E | `npm run test:e2e` | 34 scenarios in headless Chrome/Edge against `dist/` (below) |
 
 **Partner Hub login for the tests**: the logged-in Partner Hub tests need the login in environment variables — it is never written in the repo:
 
